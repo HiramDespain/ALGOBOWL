@@ -1,0 +1,12 @@
+First line:
+    width height wall count
+
+The following lines are the maze with the following characters:
+    #   -> empty plain
+    =   -> water 
+    H   -> horse
+    B   -> bee
+    A   -> apple
+    C   -> cherry
+numbers -> portals
+    W   -> wall
