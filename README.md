@@ -1,1 +1,15 @@
-Uh, things
+Verifier.py verifies a given solution, map pair
+MapGraph.py hold the map information and MapGraph
+
+test.py is just garbage ig idk
+
+
+I told Judith I wouldn't work on this any further until break starts, 
+so I am including this todo list so I can remember what changes I wanted to implement
+
+TODO:
+ - Overhaul Verifier so it uses exceptions and try catch things instead of the weird boolean logic I have there
+ - Update MapGraph.py to match the correct input format
+ - add better documentation/comments in Verifier.py 
+ - Complete Scoring system in Verifier
+    - Perhaps the wall check may need to be removed, if they allow an excess of walls with decreasing score. 

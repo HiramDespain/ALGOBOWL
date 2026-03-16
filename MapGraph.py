@@ -118,9 +118,3 @@ class MapGraph:
             for pair in self._portalPairs.values():
                 self._graph.add_edge(pair[0], pair[1])
 
-
-            for node in self._graph.nodes(data=True):
-                print (*node)
-
-            for edge in self._graph.edges():
-                print(*edge)
