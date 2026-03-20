@@ -2,11 +2,11 @@ First line:
     width height wall count
 
 The following lines are the maze with the following characters:
-    #   -> empty plain
-    =   -> water 
+    .   -> empty plain
+    #   -> water 
     H   -> horse
-    B   -> bee
-    A   -> apple
-    C   -> cherry
-numbers -> portals
+    b   -> bee
+    a   -> apple
+    c   -> cherry
+    p -> portals
     W   -> wall

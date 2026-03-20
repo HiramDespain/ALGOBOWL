@@ -7,44 +7,54 @@ NOTE:
     - "exit"  will always be the psuedo end node (this will connect to all edge nodes)
 '''
 HORSE = 'H'
-BEES = 'B'
-APPLE = 'A'
-CHERRY = 'C'
-WATER = '='
-PLAIN = '#'
+BEES = 'b'
+APPLE = 'a'
+CHERRY = 'c'
+WATER = '#'
+PLAIN = '.'
 WALL = 'W'
+PORTAL = 'p'
 
 class MapGraph:
-#b.c you can have two of the same portal next to each other
-    _key: dict[str, str] = {
+    _key: dict[str, str] = { #tbh, not entirely sure why I chose to use a dictionary at all, I don't think there is a good reason
         HORSE: 'horse',
         BEES: 'bees',
         APPLE: 'apple',
         CHERRY: 'cherry',
         WATER: 'water', 
         PLAIN: 'plain',
-        WALL: 'wall'
-        #portals will be stored as the same node (so they will have a ton of connections)
+        WALL: 'wall',
+        PORTAL: 'portal'
     }
 
+    def printPortals(self):
+        for portalOne, portalTwo in self._portalPairs:
+            print(portalOne, end="")
+            print(self._prepTable[portalOne[0]][portalOne[1]])
+            print(portalTwo, end="")
+            print(self._prepTable[portalTwo[0]][portalTwo[1]])
+            print("")
+            
+
     def __init__(self, inFile):
-        self._width: int
-        self._height: int
+        self._width: int #columns
+        self._height: int #rows
         self._maxWalls: int
-        self._usedWalls: int = 0
-        self._portalPairs: dict[int, list[tuple[int, int]]] = {}
+        self._usedWalls: int = 0 #used to verify they don't have too many walls
         self._prepTable: list[list[str]]
-        self._graph: MultiGraph = MultiGraph() 
+        self._graph: MultiGraph = MultiGraph()
+        self._portalPairs: list[tuple[tuple[int, int], tuple[int, int]]] = []
 
         with open(inFile, 'r') as file:
 
             #get first line
-            self._width, self._height, self._maxWalls = map(int, file.readline().split())
+            self._maxWalls: int = int(file.readline().strip())
+            self._width, self._height = map(int, file.readline().split())
             self._prepTable = [["" for _ in range(self._width)] for _ in range(self._height)]
             
-            #read in maze nodes
+            #read from file into the prep table, yay!!
             for rowNum in range(self._height):
-                rowContent = file.readline() #depending on how the file is formatted, this may need to be tokenized
+                rowContent = file.readline() 
                 for columnNum in range(self._width):
                     tileType = rowContent[columnNum] #find the type of the tile
 
@@ -53,33 +63,23 @@ class MapGraph:
                             self._usedWalls += 1
 
                         self._prepTable[rowNum][columnNum] = tileType
-                    else: 
-                        try:
-                            portalNumber = int(tileType) #if the tile info doesn't match the above, it should be a portal
-                            self._prepTable[rowNum][columnNum] = tileType
-                            self._portalPairs.setdefault(portalNumber, []).append((columnNum, rowNum))
 
-                        except ValueError: #if this is triggered, it was not a number
-                            print(f"bad tile type: {tileType} at {columnNum}, {rowNum}")
-                            sys.exit(1)
-
-            #verify portal linkage:
-            for pair in self._portalPairs.values(): #if any of the pairs are not actually pairs, exit
-                if len(pair) != 2:
-                    print(f"uneven portal pair: {pair}")
-                    sys.exit(1)
-
-            self._graph.add_node("exit")
-            self._graph.add_node("horse")
-
-            #EDGES
-
-            #std edges
+                    else: #if it is invalid, say smth
+                        print(f"bad tile type: {tileType} at {columnNum}, {rowNum}")
+                        sys.exit(1)
 
             '''
             I absolutely hate the logic below :(
             it makes me not happy. I couldn't find a better way to do this 
             '''
+            
+
+            '''
+            ADD NODES AND EDGES TO GRAPH
+            '''
+            #woo, psuedo nodes
+            self._graph.add_node("exit")
+            self._graph.add_node("horse")
 
             #row major order, will only try to connect to the tile below and to the left
             for rowNum in range(self._height):
@@ -88,21 +88,29 @@ class MapGraph:
                     tileLoc = (rowNum, colNum)
                     if tileType != WALL and tileType != WATER: #those of not these types can't have connections 
                         self._graph.add_node(tileLoc, type=tileType)
-                        if tileType == HORSE:
+
+                        if tileType == HORSE: #add edge btw horse and psuedo horse node 
                             self._graph.add_edge(tileLoc, "horse")
+
                         if rowNum == 0 or colNum == 0 or rowNum == self._height - 1 or colNum == self._width - 1:
-                            self._graph.add_edge(tileLoc, "exit")
+                            self._graph.add_edge(tileLoc, "exit") #connect edges to the psuedo exit node
                             
 
                         #the below are in try brackets b/c I didn't want to do checks to see if it is out of range
                         #do right connection
+
+                        '''
+                        okay so the try except statements below are because I was too lazy change things so it won't create out of bounds errors
+                        basically it will try to access beyond the table on the right and bottom sides when attempting to connect to adjacent tiles
+                        if that doesn't make sense just lmk
+                        '''
                         try:
                             rightType = self._prepTable[rowNum][colNum + 1]
                             rightLoc = (rowNum, colNum + 1)
                             if rightType != WALL and rightType != WATER:
                                 self._graph.add_edge(tileLoc, rightLoc)
 
-                        except IndexError:
+                        except IndexError: 
                             '''to be expected'''
 
                         #do down connection
@@ -113,8 +121,15 @@ class MapGraph:
                                 self._graph.add_edge(tileLoc, downLoc)
                         except IndexError:
                             '''to be expected'''
-            
-            #portal edges
-            for pair in self._portalPairs.values():
-                self._graph.add_edge(pair[0], pair[1])
+
+
+
+            #read in portals, wooooooo!
+            portalCount: int = int(file.readline().strip()) #get the number of portals
+
+            for _ in range(portalCount): #read in all of the portal pair 
+                p1r, p1c, p2r, p2c = map(int, file.readline().split())
+                portalPair: tuple[tuple[int, int], tuple[int, int]] = ((p1r, p1c), (p2r, p2c))
+                self._portalPairs.append(portalPair)
+                self._graph.add_edge(portalPair[0], portalPair[1])
 
