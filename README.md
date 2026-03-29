@@ -13,7 +13,7 @@ TODO:
  - add better documentation/comments in MapGraph.py
  - test that the output type read in works correctly, I was too lazy to test it.
  - add a test into mapgraph that makes sure the dimensions in the file are correct; I forgot to add this to the prev. commit :(
-
+hello
 DONE: (kinda)
  - add better documentation/comments in Verifier.py
  - Update MapGraph.py to match the correct input format 
