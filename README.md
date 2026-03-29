@@ -16,7 +16,8 @@ TODO:
 
 DONE: (kinda)
  - add better documentation/comments in Verifier.py
- - Update MapGraph.py to match the correct input format - add portal count verification???
+ - Update MapGraph.py to match the correct input format 
+    - add portal count verification???
  - add better documentation/comments in Verifier.py 
  - Complete Scoring system in Verifier
     - Perhaps the wall check may need to be removed, if they allow an excess of walls with decreasing score. 
