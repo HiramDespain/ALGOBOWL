@@ -36,7 +36,7 @@ class MapGraph:
             print("")
             
 
-    def __init__(self, inFile):
+    def __init__(self, inFile, base = None):
         self._width: int #columns
         self._height: int #rows
         self._maxWalls: int

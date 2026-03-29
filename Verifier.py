@@ -1,12 +1,18 @@
 from networkx import *
 from MapGraph import *
-import sys
-
-
 
 
 #Things for comparing a unfinished map and a completed map
 class Verifier:
+
+    _tileValues: dict[str, int] = {
+        HORSE: 1,
+        BEES: -4,
+        APPLE: 11,
+        CHERRY: 4,
+        PLAIN: 1,
+        PORTAL: 1
+    }
 
 
     '''
@@ -20,10 +26,9 @@ class Verifier:
         badSoln += not Verifier._check_exit(end)
         badSoln += not Verifier._check_info(start, end)
         badSoln += not Verifier._check_placements(start, end)
-        print(bool(badSoln))
+        print(not bool(badSoln))
         if not bool(badSoln):
-            print(Verifier._get_score)
-            return (Verifier._get_score)
+            return (Verifier._get_score(end))
 
     '''
     @return True if no issues 
@@ -82,6 +87,10 @@ class Verifier:
     
     @staticmethod
     def _get_score(end):
-         
-        return
+        score = 0
+        enclosedTiles = descendants(end._graph, "horse")
+        for tile in enclosedTiles:
+            score += Verifier._tileValues[end._prepTable[tile[0]][tile[1]]]
+            print(f"enclosed tile at {tile} with type {end._prepTable[tile[0]][tile[1]]} has value {Verifier._tileValues[end._prepTable[tile[0]][tile[1]]]}")
+        return score
 
