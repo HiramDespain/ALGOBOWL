@@ -14,6 +14,11 @@ class PreEnclosedException(GraphException):
     """Raised when horse is cannot escape even when no walls are placed."""
     pass
 
+class PortalCountException(GraphException):
+    """Raised when there are not exactly 2P portals."""
+    pass
+
+
 
 
 class SolnException(Exception):

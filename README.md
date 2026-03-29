@@ -10,6 +10,7 @@ so I am including this todo list so I can remember what changes I wanted to impl
 TODO:
  - Overhaul Verifier so it uses exceptions and try catch things instead of the weird boolean logic I have there
  - Update MapGraph.py to match the correct input format
+ - add portal count verification???
  - add better documentation/comments in Verifier.py 
  - Complete Scoring system in Verifier
     - Perhaps the wall check may need to be removed, if they allow an excess of walls with decreasing score. 
