@@ -9,7 +9,12 @@ so I am including this todo list so I can remember what changes I wanted to impl
 
 TODO:
  - Overhaul Verifier so it uses exceptions and try catch things instead of the weird boolean logic I have there
+     - maybe I'm not sure if I even want to do this thing.  
+ - add better documentation/comments in MapGraph.py
+ - test that the output type read in works correctly, I was too lazy to test it. 
+
+DONE: (kinda)
+ - add better documentation/comments in Verifier.py
  - Update MapGraph.py to match the correct input format
- - add better documentation/comments in Verifier.py 
  - Complete Scoring system in Verifier
     - Perhaps the wall check may need to be removed, if they allow an excess of walls with decreasing score. 
