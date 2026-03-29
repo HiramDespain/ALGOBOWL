@@ -1,4 +1,5 @@
 from networkx import *
+from typing import Self
 import sys
 
 '''
@@ -35,8 +36,9 @@ class MapGraph:
             print(self._prepTable[portalTwo[0]][portalTwo[1]])
             print("")
             
-
     def __init__(self, inFile, base = None):
+        
+
         self._width: int #columns
         self._height: int #rows
         self._maxWalls: int
@@ -44,12 +46,19 @@ class MapGraph:
         self._prepTable: list[list[str]]
         self._graph: MultiGraph = MultiGraph()
         self._portalPairs: list[tuple[tuple[int, int], tuple[int, int]]] = []
+        self._score: int
 
         with open(inFile, 'r') as file:
 
             #get first line
-            self._maxWalls: int = int(file.readline().strip())
-            self._width, self._height = map(int, file.readline().split())
+            if not base:
+                self._maxWalls: int = int(file.readline().strip())
+                self._width, self._height = map(int, file.readline().split())
+            else:
+                self._maxWalls = base._maxWalls
+                self._width = base._width
+                self._height = base._height
+                self._score = int(file.readline().strip())
             self._prepTable = [["" for _ in range(self._width)] for _ in range(self._height)]
             
             #read from file into the prep table, yay!!
@@ -125,11 +134,15 @@ class MapGraph:
 
 
             #read in portals, wooooooo!
-            portalCount: int = int(file.readline().strip()) #get the number of portals
-
-            for _ in range(portalCount): #read in all of the portal pair 
-                p1r, p1c, p2r, p2c = map(int, file.readline().split())
-                portalPair: tuple[tuple[int, int], tuple[int, int]] = ((p1r, p1c), (p2r, p2c))
-                self._portalPairs.append(portalPair)
-                self._graph.add_edge(portalPair[0], portalPair[1])
+            if not base:
+                portalCount: int = int(file.readline().strip()) #get the number of portals
+                for _ in range(portalCount): #read in all of the portal pair 
+                    p1r, p1c, p2r, p2c = map(int, file.readline().split())
+                    portalPair: tuple[tuple[int, int], tuple[int, int]] = ((p1r, p1c), (p2r, p2c))
+                    self._portalPairs.append(portalPair)
+                    self._graph.add_edge(portalPair[0], portalPair[1])
+            else:
+                self._portalPairs = base._portalPairs
+                for portalOne, portalTwo in self._portalPairs:
+                    self._graph.add_edge(portalOne, portalTwo)
 
