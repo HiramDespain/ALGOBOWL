@@ -16,56 +16,56 @@ class Verifier:
 
 
     '''
-    Completely verifies the solution given a starting graph. 
+    Completely verifies the solution given a baseing graph. 
     If anything fails a msg will be printed out by one of the subroutines. I should probably make a bunch of errors and raise them or whatever instead of this mess
     '''
     @staticmethod
-    def verify_graph(start, end):
+    def verify_graph(base, soln):
         badSoln = False #increments if any of the checks fail, if it stays false, we are good. 
-        badSoln += not Verifier._check_count(end)
-        badSoln += not Verifier._check_exit(end)
-        badSoln += not Verifier._check_info(start, end)
-        badSoln += not Verifier._check_placements(start, end)
+        badSoln += not Verifier._check_count(soln)
+        badSoln += not Verifier._check_exit(soln)
+        badSoln += not Verifier._check_info(base, soln)
+        badSoln += not Verifier._check_placements(base, soln)
         print(not bool(badSoln))
         if not bool(badSoln):
-            return (Verifier._get_score(end))
+            return (Verifier._get_score(soln))
 
     '''
     @return True if no issues 
     '''
     @staticmethod 
-    def _check_count(end):
+    def _check_count(soln):
             #verify wall count:
-        if end._usedWalls > end._maxWalls:
-            print(f"more walls used ({end._usedWalls}) than permitted by max ({end._maxWalls})")
+        if soln._usedWalls > soln._maxWalls:
+            print(f"more walls used ({soln._usedWalls}) than permitted by max ({soln._maxWalls})")
             return False
         return True
 
 
     '''
-    May want to add traceback functionality to should the path from the horse to that start
+    May want to add traceback functionality to should the path from the horse to that base
     @return True is no issues 
     '''
     @staticmethod 
-    def _check_exit(end):
-        if has_path(end._graph, "horse", "exit"):
-            print("Has a path from start to exit")
+    def _check_exit(soln):
+        if has_path(soln._graph, "horse", "exit"):
+            print("Has a path from base to exit")
             return False
         return True
         
     '''
-     This compares the information stuff at the start of a file to make sure the size and stuff are the same. 
+     This compares the information stuff at the base of a file to make sure the size and stuff are the same. 
      @return True if no issues
     '''
     @staticmethod 
-    def _check_info(start, end):
-        if start._maxWalls != end._maxWalls:
-            print(f"max wall count of start {start._maxWalls} != end max walls {end._maxWalls}")
+    def _check_info(base, soln):
+        if base._maxWalls != soln._maxWalls:
+            print(f"max wall count of base {base._maxWalls} != soln max walls {soln._maxWalls}")
             return False
-        elif start._width != end._width or start._height != end._height:
-            print(f"start width ({start._width}) != end width ({end._width})")
+        elif base._width != soln._width or base._height != soln._height:
+            print(f"base width ({base._width}) != soln width ({soln._width})")
             print("or")
-            print(f"start height ({start._height}) != end height({end._height})")
+            print(f"base height ({base._height}) != soln height({soln._height})")
             return False
         return True
 
@@ -75,21 +75,21 @@ class Verifier:
     @return True if no issues
     '''
     @staticmethod
-    def _check_placements(start, end):
+    def _check_placements(base, soln):
 
-        for rowNum in range(start._height):
-            for colNum in range(start._width):
-                if end._prepTable[rowNum][colNum] == WALL and start._prepTable[rowNum][colNum] != PLAIN:
-                    print(f"There is a wall ({WALL}) placed on an invalid tile ({start._prepTable[rowNum][colNum]}) at loc ({rowNum}, {colNum})")
+        for rowNum in range(base._height):
+            for colNum in range(base._width):
+                if soln._prepTable[rowNum][colNum] == WALL and base._prepTable[rowNum][colNum] != PLAIN:
+                    print(f"There is a wall ({WALL}) placed on an invalid tile ({base._prepTable[rowNum][colNum]}) at loc ({rowNum}, {colNum})")
                     return False 
         return True
         
     
     @staticmethod
-    def _get_score(end):
+    def _get_score(soln):
         score = 0
-        enclosedTiles = descendants(end._graph, "horse")
+        enclosedTiles = descendants(soln._graph, "horse")
         for tile in enclosedTiles:
-            score += Verifier._tileValues[end._prepTable[tile[0]][tile[1]]]
+            score += Verifier._tileValues[soln._prepTable[tile[0]][tile[1]]]
         return score
 
