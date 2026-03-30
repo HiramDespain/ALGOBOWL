@@ -1,5 +1,6 @@
 from networkx import *
-from typing import Self
+from typing import Self, Optional
+
 import sys
 
 '''
@@ -36,7 +37,7 @@ class MapGraph:
             print(self._prepTable[portalTwo[0]][portalTwo[1]])
             print("")
             
-    def __init__(self, inFile, base = None):
+    def __init__(self, inFile, base: Optional[Self] = None):
         
 
         self._width: int #columns
@@ -54,7 +55,7 @@ class MapGraph:
             if not base:
                 self._maxWalls: int = int(file.readline().strip())
                 self._width, self._height = map(int, file.readline().split())
-            else:
+            if base:
                 self._maxWalls = base._maxWalls
                 self._width = base._width
                 self._height = base._height

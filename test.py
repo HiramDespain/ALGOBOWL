@@ -1,11 +1,11 @@
 from MapGraph import MapGraph
 from Verifier import Verifier
 
-soln = MapGraph("TestInputs/st1.in", True)
 
 #solved.printPortals()
-empty = MapGraph("TestInputs/ut1.in",  False)
-
+empty = MapGraph("TestInputs/ut1.in")
+print("making soln graph")
+soln = MapGraph("TestInputs/st1.2.in", empty)
 
 print(Verifier.verify_graph(empty, soln))
 '''

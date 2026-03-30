@@ -91,6 +91,5 @@ class Verifier:
         enclosedTiles = descendants(end._graph, "horse")
         for tile in enclosedTiles:
             score += Verifier._tileValues[end._prepTable[tile[0]][tile[1]]]
-            print(f"enclosed tile at {tile} with type {end._prepTable[tile[0]][tile[1]]} has value {Verifier._tileValues[end._prepTable[tile[0]][tile[1]]]}")
         return score
 
