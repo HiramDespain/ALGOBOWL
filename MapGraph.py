@@ -146,4 +146,30 @@ class MapGraph:
                 self._portalPairs = base._portalPairs
                 for portalOne, portalTwo in self._portalPairs:
                     self._graph.add_edge(portalOne, portalTwo)
+    
+    ''' This is for outputting a graph solution in the correct format
+    '''
+    def outGraphAsSoln(self, outFile):
+        with open(outFile, 'w', encoding="utf-8") as oFile:
+            oFile.write(str(self._score) + "\n")
+            for rowNum in range(self._height):
+                oFile.write("".join(self._prepTable[rowNum]) + "\n")
+
+    ''' Used for ouputting a input in the correct format (assuming the portalpair and table are all correctly generated)
+    '''
+    def outGraphAsBase(self, outFile):
+        with open(outFile, 'w', encoding="utf-8") as oFile:
+            oFile.write(str(self._maxWalls) + "\n")
+            oFile.write(str(self._height) + " " + str(self._width) + "\n")
+            for rowNum in range(self._height):
+                oFile.write("".join(self._prepTable[rowNum]) + "\n")
+            oFile.write(str(len(self._portalPairs)) + "\n")
+            if len(self._portalPairs): # If more than 0 portals
+                for portal1, portal2 in self._portalPairs:
+                    oFile.write(str(portal1[0]) + " " + str(portal1[1]) + " " + str(portal2[0]) + " " + str(portal2[1]) + "\n")
+
+
+
+
+
 

@@ -8,6 +8,10 @@ print("making soln graph")
 soln = MapGraph("TestInputs/st1.2.in", empty)
 
 print(Verifier.verify_graph(empty, soln))
+
+
+soln.outGraphAsSoln("out.txt")
+empty.outGraphAsBase("in.txt")
 '''
 testgraph = MapGraph("TestInputs/st1.in")
 
