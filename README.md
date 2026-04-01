@@ -1,5 +1,6 @@
 Verifier.py verifies a given solution, map pair
 MapGraph.py hold the map information and MapGraph
+comunSolve will hold a solver based on community partitioning, maybe we'll see if I get to that.
 
 test.py is just garbage ig idk
 
