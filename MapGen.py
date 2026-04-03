@@ -69,21 +69,15 @@ print(Verifier.verify_graph(base, soln))
 import matplotlib.pyplot as plt
 from matplotlib import colors
 
-# Your existing mapping and color list
 mapping = {'#': 0, '.': 1, 'p': 2, 'W': 3, 'a': 4, 'b': 5, 'c': 6, 'H': 7}
 color_list = ['blue', 'green', 'black', 'grey', 'yellow', 'brown', 'red', 'white']
 
-# Ensure numeric_grid is a list of lists from your prepTable
 numeric_grid = [[mapping[char] for char in row] for row in prepTable]
 
-# 1. Define the Colormap
 cmap = colors.ListedColormap(color_list)
 
-# 2. Define Bounds (Crucial for consistent mapping)
-# This tells Matplotlib: 0 goes to color 1, 1 goes to color 2, etc.
 norm = colors.BoundaryNorm(boundaries=range(len(color_list) + 1), ncolors=len(color_list))
 
-# 3. Plot with the norm parameter
 plt.imshow(numeric_grid, cmap=cmap, norm=norm)
 
 plt.xticks([]) 

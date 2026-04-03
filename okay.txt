@@ -1,247 +1,197 @@
 10
 99 99
-..b.bb.a...babb.b..bba.bab...bbabbba......ab.ab.b.a.ababaab.b..ab.bab.b.....a...b.pbb.b..aa....ba..
-b.bbb..bb.baa.a.pa..b...b..bbb...a..b..b..b.b..b.aa.b...a.b..pabaab.a.bbba.a...b...bpab.a..b.ab..ba
-b.bp...b.ba...b...abb..ba.a.b......bb.a..a.bbbb.b.a.bb.a..ba.p..ab..b.b.a..bbb.a.......a...ab..bbb.
-.ab..b.b.....b.abb...a.a..bba.....bb.b...b...b..bb....b.bb.a.ba..b...b.b.b.baaabbbbpa.baa.b.bbb..a.
-.ba..bbb.bb..b....b...abbaab..bbb.b..b...b.b..b..bb.bbbbb...bbp.p..b..pa..ab.aaa.b.b...b..b.a.b..ab
-b........b.....b.a.....b.baa..bb..a.bbbb.baa.b.b....a...b....bb.abb..b.b..b.b...a.bbb.b.b.a.bb.bba.
-aba.p.bbb.b...aab...b.bbab....aaa.abab.aab..b.ab.b.aaaa.bb.bbb....babbb...baa.aa.b.b.abab.....b....
-.bb....b......aab.bb..b....a......bbbbb..ba.ab..ab.b.aaapa..ab...a....aaa.b..baa......b..bab..b.b..
-..ab.ba..a.bb..bp....a.bababb.babbaab..bab.b..b.a.ba..ababba.b.a.a..bb..bb...bbb.a.bb.abab.a.bb.bbb
-...b..bbaab....b.ba...baa..bab.b...aba.b..pbb.bb.ab..bbaa.b....b...a.aab...a..b..ab.b...b.ab.b..aaa
-.a....b...bb..b.ba...bbb.b.a.bb.b.b.bbabb.a..b..b...b..ab..b..bb.a.b....a.ab.bb..b.b.apbb.ab.ap.b..
-....bb..b.a..ab..aaa...b.b.b..bab...aa..b..bb.b.abb..bbpaabb...b.a.......b....aa.....b.aa..ba...ba.
-ba.aa..b..abb...bb...ab..a....bbbb.babb.b....abb...bba.ba.b...b.b.bbbb.ab.b.apb.b....a.ab..b...bb..
-b...baaaababbaa..b.aaa.b...bb....bbb..b..b.....b.b..a.pb.ab....babaa..b.bbab.baa.a.a.b....bpb.b....
-bbbaa.b.bbbb.ab..b.b......bp.b.b..abb...ba.ab.aaaa...a.a....baa...a..bab.bbba.b.....a..p.aba...ba..
-.a..b..b.bb..bb.ab.b.a.b.b.b........bbb..abbaa.bb.bb..ab...abb..b...ab...ababbbbab..babbb.a..bb.b..
-...aabbab.b..ab.b.b..a.b..pa.b.b.b.a.b.a...b.....b.b..b.baba....bb..bbb.pbbbb.aa.aa..bb.ba.bb.b...a
-.ba......bbbbbbba.........bbbababb.b....b.aaaabb....a.bb....b.baa.....b..abb.bb..a.ab.baa...b...b..
-.bb.ba.ap..b.b.b..b.a.baba.b..b.baaa.bbabb...b....bb..ba.p....apb.a.....ba.bbb.b.bb.ba.bb.b.b....a.
-a....b.bba..b.b.b.b.aababb.baabb.babb.ab......b.bbb..b.bbabbbb..b....b.bb.b.b..bbb.abbbbbb..b.ba.pb
-b.b..pab.....bb..aa..b.bbbb.b..pbb.p.b.bb....ab.baapbbb.aba.p.bb.aa....b.bbb.ba.ab.bbb.a.b...ap.b.b
-...a.a.b.b.ab.bbb...abbpaa..b.....abbbaaabbb.....bb.....bbaa.b.a....b.bb.bbb.b.b.......bb..bab.bb.b
-abbb......ba....a.a......b..b.a..a.aa......aa..b.ab.bbba.bbabbb.ab.bba.a..abb..b.abb..b.ab...b.bb.a
-.babab.babbbb....ab.b.b.bbb.bbb..b..b.babbb...baa.aa...aab....bab.ba.bbaba.a...a..pbb..b.a....b.b.b
-bbb...a....b.bbb.bb.b.ba...bbabb..ba........bba.b.aa.ba.a.a..pba.b.bb.a.bpab..bba..b....p..b...bb.b
-..ab..b..a.b.bab.......a.b...b.a.aababbbbaabbab....abbb..abbb...bb....pa..a.b.b...b..b.bbbabb.a..a.
-.bbabapabb.b.b.babbb..a.b.abb..b.b.ab.aabb.aa...abbbb...bb......bba.....b....a....b..b.b.b.b..a.a.p
-bab.bab...bbb.....bbbb.bbaa....aa.bb..b.pa.b.apb...b.aa..b....bb.b...a.bbb.a..ab...b....bb.a.b...bb
-..ab.....bb......aa..bbb.babbb..b.bb....a...b.babb.aab...a....bab...b..ab..ba.bb..bba..ab..bb.apbba
-a...a......bbbba..baa.b.b.baaa..b.bbbb.bb..b..ab..a.bb..b.bbbbbb......a.ba...bb.b.......ba..ab.bb..
-ab..b.a.b.bbbb..b..bp..a.bp.ba...b.bb....b.a.bb...b.a.aaa.ab.abb.bb.bbbb.b.aa.....bbbb.b.b.......bb
-b...aabba..b.a..b..baab.a.b.bb...abbb....ba...ababaa..bb...a.b..a.....bbb..a...b.b..........b...bba
-a....aaab..b.ab.ab...aa..bb..b.a.aa..babba...abba..a.a.a.....bpb..b..b.b....a....bp...ba....b...ba.
-b....ba....b.b....bb.bba..bb..ba.a.b..bb..a.b.ab...b.b..ab.....bbb..a...a...apbb.b........b..a..b.b
-...b.bb.b..bb..a........a.a.bb.aab...a.aa.ab.abb..ab...bbb..ab.b.b....bpbb.b..a.b....b...bbbaaa.a.a
-.b.b..a.abbb..b.bb.bbb..bbb..abba..bbb.aa.ba.b.bb.bb.a.ab.b.baab..bbpp.bb......a.bbbbbbabb.a...a...
-.b.p.b.bb.b..bb.bb.abb.b..bb..aba.a.aa..bbba..b.ab..bab.aaa.bab..ab.ab.aba.aa.bba..a..bbbba..b.ab.b
-apa.bb.ba....b.b.ab.bbb.bbabpb...aa.b..bab.aabbbba.bb.bb..a.apa..b.ab...abb............a.bab.bba..b
-.a...b.b.....bab.........bb....b.babb....a.bb.bbb.......abb..bb.bab..a..bb.bbaabbabb..ba.bb.....b..
-b....aab..ba..bb.b..bbbb.a.bbbbbb......bbab.ba.bb.aaa..b.b.b..abb..a.a..b..b..bba......bbbaaap..b.b
-..bbab......bb.b..b..b.b.a.bab..bbb.pbab..b...aba.baa..a.ababaabb..bbbbbbb.a.b..a.ba....pbbb....b.b
-...aaa.bab...ab.p.abab.b.b..aababa.bab.a.b.ab...bpb...a...b...b.b.bb.ba.bb.ab.a.b......a.a.bba..b..
-.b.bbb...b....a.b.b.b...bb..b.....bb.bb..b....a.b......bb...bbbab.b..ab.bbbbba...b.bb....bb.bapba.b
-bb.abbb.bp.bb.ba.a...b.b..b..abbbabbabpb..bb.ba..ab.......p.ababb.b.b...ababb.b.b.abb..bab...b..ab.
-.baa.ab..b.a...b...a..abaaa.bbab.a.ab.ba.ab....b..b.baab..aaa..a.a..b..b....bbaa...b..ab...aa..bp.b
-ab...ab.aabba.....ab..b...bbbp.....p...aa.b....bb....b..a..b.b...ba.bbbabba.b...bbb....a.bbb.......
-....a.b....a.a.b...a...b..b..bbbb.b.a..a..b.pa...ab.b...a.bb...bb..bba.bb.a.ba.aababaa..bb.a.bb..bb
-ba.b..a..a..bbb.b.ab.b.....a......babbbaabaab.bbb.b.a....b.b....b.bapa.a.bb.b....a.bbb.bba..a..b.p.
-.b..ba.bbaaa.b.aa.bbab..b....b.bb..b..bbbba.ab.bbW.b.bab..ba..ab.a.bb.ba....b..a.a.ba.bbabb..ba...a
-b...ab.bba..aa..ab.bab..bab.a.b.babba.a...bbb...WHW.......ba..b.....b......a.b.ab........b...a.ab.b
-a...b.....b.b..b..b..bbbp....b..ababb..b.bbb.a...W.bb.a..pb.a.bba.ab.abb...bbab.b.a.ab.a..b.bb.abb.
-.ba.a.bb.bbb.ba..b......a..a..bpab..baba..ba..bb..p...b.aabbba.b.a..p.ab.b.....bb.......pa.bbb.bb..
-b.b.bb.b.pbbpb.b.babba....bbb..aaba.bb.....a.aa.bb.b...b..b.a..bb..b.abbab..ab.ab..p..b....a...bab.
-..b..bbbab..p.b.a.b.b.bbbbba..b....b.a..b.ba...b.b.ab..a..ab...p..a.bbbbb.........ap.a.....a.aaaba.
-pbb..a.bba....ba..ba..b..a....ab.b.aa.bb...b.bb.b.a.a.bbb.a.b.bb...b.b..a.b.a.bbb.bb.p.ba.aab...ba.
-ba..a.b...bba.bab.ba..b..bbbbbabbbb.b..a.b...aa.ab......b.bb..bbba..ab.aa..bbab...a..bbb.abbabbab.a
-..aab.b.b.b.a...bbba..a.b....a.abab..abbb.a.bb.ba.pa.b...a.bp..b.a...bb..bb...b...a.bbbb.bb...b..bb
-a......b.....a.......bb..ab.aa.aa....a.a.b.b.bb.b.b.a.bab....b.a.b.b..baa.b...aaa....a.b...b.a.....
-...b...b.abb.bbb.p....aa.a..b.a...b..b....a...b..b.bb.bbb.b...p..abb...b..abb.....bb.a.b.b...bbb.b.
-aa...bbb.abb.b.a..b..a..bpb.a.bbbabb.baab...b...abbb.b..b.b....a.aa..a.aa.b.b....a.b.p.bbbb.ab..b.b
-.b.bb..a.a...bb...a..bab...bbb..bbbb....ab...a...b.aba.bba.b.b.b.bbab.b................b.ab.....bb.
-..b.....ba..a.bbb....ab...bb.b.b..ab..b..a..bb..baa..a.ba...aa...b.ba......bbb.babb...bbb.b.a.bbba.
-..a.a.bab.baba......b.ab.....pbbb...ba..b.ab...bba.b..b..bb.b...ba.bab.abb.b.bba.b.....aa..bbb.a.a.
-.b...bab..b.bb..a..........aa.b..b..bbb.ab...b..b...ab..bp.a..bbbb.b..ba.b.b..b.aa.b..bbbbbbbb.abab
-b.....b..b.b..bb......b.....bbb..bbb..babaa...ab.b.b.aba.baa.ba....b.b.p...b..bb.a.b...aa..bb.a....
-.bab...bbb.bab.bba...b..b.b....a..b.bb.aa....b...a...bbbaaab.abaa.b.b..b..bb.ba.a.aa.abb.a...b.a...
-..b.bab.a..a.aab.aba.b.....b....b.pb..bba.aa.....bb.aab....b.ba..b..b....baa.bbaa.....bb.ba..a.aba.
-...bb.bb........ab..b.b....b...ba....abbbbab..ab.a......a..baba..b..a.a.a.ab.....abb..aaa..b...b..a
-...bb..b.baab......b...bbab.b.b...abba..b.bb...b..bbb...a..b..b.babb.b..b....b..bbab..bbb.b.aa...b.
-b.bbabbabbpbb.bb...ab...a..aaba...b.bba.b..a.b.b.a..abbb.b..b..b....a..bba.a..abb...aba.b.bba..b.a.
-..b.bb...abba.b.b.bbb.....abbbbb..ba..b..b.aab.aba..a....bbbp.b.bb.b.b...bb..b.b...bab...p..b.b.ab.
-a.a.a.ab.aabaabaabbab...a.b.bba.ba..b.b.ba..b......aa.aa.bbbbbb..a...a.....babbba.baa.ab.a.b..a...a
-.b.bbb....pb.b.a..b.bba...b.b.pba.a.b.b....abbaa.a.........ba.ab...a..b..bbbbb..baa.pabb.a.b.bb.bb.
-.abb...bb..a.b.b.b.aa..bbbbbb..a.bba...b.b..babb...bb..abbb.b..b..bb...a.abbaa...a.bab.bbbbabb.a.ab
-.babb..abpa..bbba.a..aabbba...ab.b.b...b.b.bbb.a.abbbabbbb..b.abb.abbbabab.babbb..aabbb.p.aa..b..ba
-bb.pa....aababb.a.b..a.ab.bb.ba..aaa.abb..b...ab.b.a....bb.....b.aaba..a.aa.a.bbbba....ba.bba.ba.b.
-b.abba.ba.bpbbaba..b..ba.bab..ap.b.a...b..bb.babab.b....ab..b.bb.....aabb..bbbb....bba.baabbb.bbb.b
-bbb..bbba.a.p..a.abb..b...baba..aa......ab.bpbbba.b...a.b.a.....bbbb...b...b.aa..baab..a....b..bb.b
-bab.abb..pbb...paa.b....ba.b.ba.b.....a.bbab....bbaa.aba...baa.a.b.bbab.b..b.bba.bbbbbbab.bbabb.b..
-.b.b.a..b....abb....a.........b..a..b......bb.b.b.ab....a.....ba...aa...a.a..abb...a.b......b...b.a
-bb....bbb.a.a..bbb..a.a..a.b..a.bb.b...aa.a.bbaa.bp...b.a.b..bb..b.ba..aa..b..bb..bb...b.baa.bb....
-...a...bb.bab.....bba.babba.bb.ba.b..ab...bapa.b..abbbbaa..bb.b.bb.ab..bb.bb..babb...bbbbaab.a..bb.
-.b..a.bbbaaa..a...a..pbb..baaabbbb..baa..b...ab..b...b..bpbbb..p.a.b.bb.pbbaa.b.a..a.b...b..abb...b
-.b.b...a..bbba..abab..b....bbp.b.bbab.....ba...bbbba.b.b.a..bbbb...a....b.abaabb..a.a..b...ba...p.b
-.babbabab.bapaa.ab......b....abb.b..a.ab.ab.bb..abbbp..bb..bb...bbab.bb....a.b..bbb.b....a.ab.bbbb.
-.a.bb.bb..a.b.....aaaba.a..b..bb...bb.bb..b.bbbbabb...b..a.b.bbb.abb.aap..babb.bbbaa.bbbbb......b..
-b...bb...bbabba.aab.b......b..b...pb.ab.aaa.aaaa...bb.b.bbbb.bb.b.b.b.bbbb.b.abb.bb.....b..abb....a
-b.b........ab..b..bb.bb.bb.....a..bb.ba.a.bb....a...aap.a.abb..bab..........bba.b....bb.abb.b..b.b.
-b.bb.p.a.a...b.ab.bb...b.b.aa..b..b....b.b..b.ab...a.b..bbbbb..aba..bb......bba.ba..p..b.abb.b...ba
-..ba..b....ab......babb.b.ab.b.abab.bab.....abbb....a..b...bapb.b.aba.bab..a.....a.b.b....bbbbbaa..
-ab...aba..b.apa..b.bbbb...aa.a..b.abab.aa....ba.ba...baa.bab.b..abbb..aa....ab..bb.bb.bp.pa.b...b.b
-b.a.a.a.....b....b....bb.b.b.......b....baa..b.b.bbbbbb.b.b...a.b..aaa.baa.ba.a.b.abba.bbp.....b..b
-bbab..b....p..a..bbb.bpb.bb.bb..b.bbb.bba.pb....ba...b.a...a.....a..baa.a..bbb.ba.a.b..aaba.b..aaa.
-.a.ba....ab.bb.bbbbb.b.ba.a...babb.p..bb.ba..abaaa..b.bab.a..bbb..ab.bb.bb.b.bba...babaab.aa..pb..b
-...a.babbbaaabaa.b.b.ba.bba.a......a.b..bba..bbba.a....ba..ba.bbb..b.b.a.b..b...a.bb..bb.a...bb.a..
-..bb..abaa...bb.b.bp....p...pb....b.abb.bpa.b.b.abbb.aa.a..aa.aab.ab..abbb.bbb.b.b.ba.bpaba.b...bb.
-.b..ba.a.aa.bb.bb..a.........abba.aba.......aa....aaabbb...............a..b...b..bb.....ba.b.abb...
-..b.....baa..bbb..bb..b.a.b.bba.b...b.b.b.a..b.ab..b..b.bba.a...bba......bap.a...babbba.b.a...bb.ba
-bb....b.a.a.a....bb..b.bb..a.....b.abbbb.b..bbb.ab.ba...bb.bbbabb..bbbbba..b.b..b.bbp.a....p.b...bp
-145
-82 72 95 32
-18 8 95 57
-45 35 84 82
-46 44 70 61
-51 88 91 78
-40 88 46 61
-23 82 52 89
-10 94 68 88
-45 29 67 94
-58 62 74 55
-85 71 3 11
-43 58 21 37
-30 26 61 4
-98 98 88 8
-13 54 42 33
-70 89 22 95
-97 75 47 21
-88 84 17 18
-98 84 69 35
-72 84 23 52
-51 31 45 27
-20 94 46 71
-37 1 35 45
-82 63 59 54
-24 73 42 71
-11 55 29 24
-52 9 68 86
-44 96 90 53
-27 40 10 47
-41 16 37 18
-20 51 26 97
-78 15 25 18
-86 34 48 16
-82 21 62 98
-76 11 52 89
-43 9 12 82
-2 3 71 45
-14 87 46 63
-24 88 65 67
-70 60 22 84
-16 26 48 73
-24 61 74 82
-82 57 96 94
-80 50 19 72
-89 61 58 95
-33 77 93 55
-8 16 77 32
-77 12 49 0
-87 54 31 52
-4 70 77 61
-1 84 19 4
-35 68 34 54
-53 83 20 17
-81 44 73 78
-75 3 4 13
-90 13 36 63
-72 10 8 8
-37 28 17 27
-36 3 48 74
-30 20 24 5
-47 68 60 74
-91 89 6 84
-78 9 80 79
-84 12 60 71
-9 42 78 54
-19 97 35 48
-59 25 87 25
-83 29 95 4
-18 63 82 41
-34 71 0 11
-95 41 96 59
-21 23 97 55
-14 27 47 32
-83 96 50 28
-39 93 41 3
-76 31 37 6
-52 83 22 82
-1 61 63 94
-42 94 59 82
-26 6 29 17
-20 5 56 77
-10 86 39 12
-41 49 73 7
-27 46 49 32
-20 60 14 51
-92 22 43 78
-50 57 2 70
-54 0 7 52
-92 11 43 95
-90 87 48 19
-88 5 86 61
-35 69 71 28
-56 50 51 78
-13 91 56 83
-47 97 47 98
-66 34 49 18
-74 9 34 94
-98 91 68 7
-7 56 26 64
-20 31 6 86
-95 19 92 60
-92 42 52 27
-56 60 37 50
-50 24 2 69
-69 10 40 36
-53 63 92 86
-53 12 2 30
-40 36 25 60
-0 82 98 72
-25 70 97 24
-95 87 92 12
-2 61 69 81
-51 50 22 10
-84 52 5 15
-74 88 74 87
-59 85 55 37
-95 28 12 52
-32 82 35 10
-16 72 58 49
-4 62 97 42
-63 57 31 25
-12 77 38 15
-32 62 37 14
-58 17 79 54
-18 57 29 41
-26 98 13 46
-1 16 13 35
-20 35 9 15
-4 64 67 68
-6 4 94 76
-52 12 25 32
-37 61 74 49
-95 24 61 65
-43 38 76 7
-28 95 54 63
-3 83 2 13
-77 44 15 29
-51 68 87 88
-90 89 36 74
-72 30 46 64
-93 94 48 16
-93 35 75 70
-54 85 24 91
-64 71 58 79
-62 29 18 56
+.b.abbbb......b..ab...b...ab.a...bb..ab.b.ba...baa.b.a.b......bp..pb..abbb...a..b..ba.a..a...b...b.
+.ba......bbb....abb.b.b.b.abbb.b....b....a..abpa..bb.pba.........b.a.bba.abab......bbbb..aa.b....b.
+a..bab...ab.aa..b.bbba.b.bb...b..b..abapb.......b.bbb..b.b.....ab.......babbb.b..b.b....aaaa..a..bb
+bbbb..b...b.a.a......b....b.bbab..a..b.a.b....aaaba....ba.babbb.b.b.b..ba.bbpb..b....a..b.b..baaa..
+pb.....ba.a.bb..ba.....b..bb...b...aabbbbb...b.ba......b..a.a.......aa.b.b.bp..a.b..b.aabba.b..b...
+..a.....b..ba..bb.....bb.......bab..abbb....b.b....b.a.a.a.p....ab...bbb....bb.bb.a.....ab..ab..bbb
+b..b..ba..b....ab...b..aa..a.b....b..b..aa.ba..ba.b..b..ba...ab.....bb.b...b..a...bbb.......bbpbbb.
+...a...b.aab.....bbbaba...a.b.abbab...abab.....b.....bb.....a.b....b..bba.a.ab....b..b.baa.b..a..bb
+b..aaabb.b....b.a.b..a..ba....bb.ba.bb.aba.b.b.b....b..ab.aa....a...baa...b....ba.ba.a.bbb..bab.bb.
+....abpb..a...a..b...aa......a...abab.ba.b...bb.aaa..b..a.b...aaa..b.......aa..b.b..a.b..b..p.bbbba
+b....b..bbba...ab.ab.....a.ba..b.b..b..aa..bb.ba..b.b.a..bbb...bbbbbba..bb.....b.b..bba.bb.a.b.....
+b..bbb.bb...ab......a.....b...b..b.b.ba.abb.a........pbba.p.b.ab..b.a..b.a.a...bb....ab..b..b...bbb
+a......b....ba.b.b....b..........ab...bb..b...ba...a..ba..b.b......a.....bab...bbb.b..b..b...aabbbb
+b.b.a.a.b.bbb.aa.b.bb.baapa.ab..aaa.bba.bb..p.ba...ab.b.b..b...ab.b....paa..p..bpb.bb..a..b..ba....
+.bb...bbb.b..a..b..b.b.b.b...bb...b..b...bbbb....aa.b..a..aa.......a.b..a..aa......ba.bbb..ba.b.a..
+bb...a.ba.b.b.b.aba...p...b.b...ba.aa..a...bb.......b...bbb.b..bb..baa.ba.babb....bb..........ab..b
+....abbaa.bb...b....b.b....b.a..b.b..b.b..b..a..b...abb.b...b..b.b.a..b..b..ba..ba.bb.b..bbab..abba
+.ba.....b.a...a.abb.a.aabb.a.bb..a.a.aa.ba...bab....b..b..bbb.abb.aba.......p.bba.aab.........bb...
+....b.ba.....b.bb....b..bba.b.ba.b....bbb.....bb.a.b....bab........abbbb.bbb....ba.b...b..a....b...
+....b......a.b.b..b..bb..b.b...baaa......a.a..b.b.b.bb.......bb....bb..abab...bb.ba..a...bbb.b.ba..
+.....aaba.ababb.b..abb...ba....a..p..a..b......b.b.b.......bbba..bbbb.ba...bb..b.b.ab.a.......b....
+b...b.bb...bbbb.ab.ba.........b.......a....ba........ba.bb..bab...bp.b.bb.bba.a.abbb..ba.bab....ba.
+b...b..b.bbba.a....b..b.a..aaba.....b.b..b..a.....b.b..b....ab.ab.ab.....ba....a.aab.a.....b.b.....
+.bbb..aba.....b.ba..abbbb.ba...bba..a.a.b.bbabb...a....bb...b..b...bbb....b..ba...b..b.ba.bb.b.....
+aa......bb.a.bbbb.b....b.aa.....a..b..b.b.ba..a...b.....b..a....b.......bbaa.......bb.ba........bab
+b.bab.bb...bbaa...bba..b....b...bbb.....a.b..b.bbbbbp....ab..b.b..b.bb.bb......a...b...b......a.b.b
+b..a.......b.ab......bb.bbb.a..bb..ab..b..ab..bbbb.bb.....paabbb.a.......bbbabb.bbaba........aabb.a
+.b...ab...b........b.....b.b.bba.b.b.b....a...a.aa....ba.ba.....b..ba.bb..bbbb..bb..b.ba......b...b
+...baa.a.bb..bbba.a..bp.a.aba...bb...bbb...b.a..bbb...bb.p...p.....b.....bbbb...b..a.b.......b.....
+bb.....ba.bb...b.b.ap...b.....b.b.b.abb.....abb...bab.bbaba.a...b.....b.b.abb..bbab.......abb.b..ab
+.aab...ba..bbabbbb....p..b...bbb......ba...b...b.ba..b.b.a.aa.bb.bp...b.b..ba....aa.........ba.bb.b
+a..ba..b.bbbb...bab..b.b.a.a.b...b....b.bb...b.b.b...bb.....b....b.b.b........b.b...b....b....b.b..
+.pbbbb....a.b..a.b.aa...b.b.b..bb.b.aab.b....a.....a..bba.bb..b..ba..bbb.bbbp.bb...bbab.a.bb...a..a
+.b.a....bb.a.abb.b.a.....ab..abbabba..b...b.a..b.b...bbaaa..bbb...b.b...bbb.ba...aa.aa.....b..aa..b
+a.b..pb.b...ba..b....bbb..aba...a..p..b.b..b.....b.......baa......bb.b.bab..a...bp..b.b....b.a....b
+.b.b.a.bb.abab...b..b...a.b......a....bbb..b.p.bb.aa..a.b.....a.a.b.......aaa..p..a....b..ab...p...
+b.bbb....b..b.b.....a....paa.bbbb....bbbbbb.p....ba.ba.a..ab.a.......a.babab..aaab...a..a.b.b...abb
+.....babbbb.b...bp.bba.p...ab.b.bb.b..b.b....bab.bb.b.b..bb..babba....b.a.bbb...bbb.bbb............
+a.ba.....baapba......b.b.....a............b.ba..a.....b.ab.b.aaab.....a..bb.a.....bbb.p.aa..b...b.a
+......bbb.....aba.....b.a.a.bb.ba...b.b.b.a.bba..b.....b.b..bb..a.....ab.......a....b....b..b.bbab.
+...bba....b..b....bpaabb.b.bb...abpb.....b..ba..aa.bb.b.b..b.ab....bbb...b.b..bbbab...bb..ba..b....
+bb.....bb......b.bb...b..bab.ba.....ab.b..a.a..bb.b.b..a...b........a.b.bbbbb.abb...bbbb....a....a.
+.bb.abaa.....b.b..a......bb....ab..b...abba..b..a...bbab.a.......b...b.bb.bba......bab....abbabba..
+bb...b.b..aaa...bb.bb.....a..b....a..ap.bb....b.bb..b.b.bbbba..aababa....b...a..b...a........a.aab.
+..bb...a..pb.bb...b.ab......b.a...a..aaaa..b.a.b....bb.....b..abab......bb...bb.b.a.a..bbb..bb..a..
+..b.aa...b...ba.............aaab..bb.a.ab..a..b.b...b.........b..a..b.b.b.a..ab..pbbba.b...a.b.a..b
+...bbb..a.a.b.a.......a.a.b.bb..b.a..b..ababbbabaaab..babb...b...aab.baabb.b....b...b.pa..aa..ba...
+ba.bb......a....b....bb.ba.b..baa..aa...b.....a.......bb.b..bbb..bbb......b.a..b.b..b........bb..ba
+b.......b.b..b..a...b..bb....aa...bba.b..a..b..baW...pbb.bbb.aab..b....bbb..b.aab.ba..bbb.a.bbb.abb
+.b.abab........a..a.bp.a.b..b..bba..bb.bb.bab..bWHW...b...bbbaaaab.bb.b...a..bab.a.......ab..ab..b.
+a.bb...aab..bb..a....bb..b.a..b.b......aa....babbW.b....aaa.ab.....b...ba...b..b.ab......b.b.a.b...
+b.aa..bbbbaaa..b....b.b.ab.b....a...ba..aa....b.....aaa....a.bbb..ab.b....ba.....b..b.aa...bbbb.b..
+.ab.b.a..ab..babbb..aba..b.bba.b..bb.bbb.....b.b.aa.ab.bbbb.b.aba....aa..b.b.bbbba.p.b.b...bb.bab.b
+b........p......aa...b.bb...bb.b.a..ab..b.....b.a.a..baa.bb...a.....ba..abbbbb..ba..b...a.......bbb
+b..a.a.a.abb....b.b.b.b.b.b..bbb....b.ab.a.b.b......b..bb..b..a.a...b.b.ba......a.b.b..a.bab..a..b.
+.bb..a.ab.b..a.aaa...b.a..bbba..b.a..ab.aa..b...ba......a.....bb.......b.bb........babb...b.b..bb..
+.....b.....b.....bab..b...b.ab....b....aa..bbbb......b.........b...b..a..a.bb.a.......aa..b.b..bbb.
+bb....ba..bb..b..b..bbb.a.b...p.b......a.....ab..p.......abaa..bbbb...a...b...b.aabab.aaa.a.a..a.b.
+bbb.aab...ba.bb..bb.ab..ab..b.b....b......bbbaaaba.a.....babbb..aa.b...b...b...bbabb......bb..ab...
+...a.b.bbb......a.ba....b..pab..aaa...b..bab.b........a....b..bab.b...aa.....bbb.b....apb..bbpa..b.
+a...b.b.a...a...b.ba.......bba..aab.b...b.....ba..aa..aab....b..bb.a...b.....abbbab.....b....a....b
+bb...bbbbbbb...bb.....b......bb.b.....b...a..b......b...aa..baba..b..ab.baab..a..aa.bb.bb..a.b.bb..
+bb.bbb.aabbb..a...b.aaa..a..p...p.ba.b..bba.ba.bbbpbbb....b..bbpaa.a...bbbbab...a....b..a.b.ab.ab.a
+b.a.ab....bbb..bb.b...bb..bba.............b..ab.bb.ab.ap.bbbbbb.....p.b.......a.a.a...a......aa.a..
+ba....bbbbb.bb..a.a...aabbbbaa....b......b.....a.abbab.pbbb.baba..b.ba....b.a...b..a.b.b..b..a..bab
+aa..a.......b.b.b..a.b.......bb....b..b..b..bbbbaba.ba.ab.b.b.bb..ba.b...p........ab..bbb......b.b.
+a.abb.b........a......b....bb..a..bab.ba.a.a...b.b.......a.bbbbbb.bbba..b...........b..abab..b.b.p.
+bbbb......a..b..bb...bpb...bbbbaa.....bb.ba........b..bb.bba..ab...b.bb.a.bb.a....bb....bbb.a.aa..a
+ab.b...bb...a..bb.b..b..a...bb.a........b.b....aaaba.aa.bb.pb.b.bb..ba.a..a..b.b.......b..b........
+b..b.b..abb..aa...b.a.bb.b.b.baa..b....a.bb..a..b.a...a.......b..a.b...b...a.a.a.a...b..b.b...ba.bb
+bpb....a..b...p...b.b..b.ba.b..bb..b....bbb.a.....aa.b...b.a.......b..b.a......b..a....a...ba.b.abb
+.b...b...b..bbab.b.ba.ab.a...b.b....bbbb...b.b.b....aba....b...a..b....ab.b..aa.bb.b.b.baaa..ba...b
+...ab.....bb..bab...b.b.....ba..b.b..a...b.b...a..b....b.a.b..a.......a.p..b.bb.b...bba....b..bbb.b
+bb........ba..b......b....ap..bab...bb.....bb..abbab.a.b....b..a..b..bb.b....b.....bb..aa..ba..bb..
+.......bba.bb..b.b.b.abba..a.b..a...bb.a.pbbbbbabb..a.....aab.b...bab.a.b...bb....abba.bb..bab...ba
+..aab..ba.a.a.babaa.bb...b...b....a....b.......b....b...a......b.bbb.b.a.....ba.b.a...bb.b..a.b...b
+bb..aabb.b.bab.b...b.....bb.....b.b....b.aap..p..ababab..b..ab....ab..b.ab......a..b.bb.bb.a..a.ba.
+..b.ba.b.ba.ab..bbbbbb.b.abb..abbb.bb....a...b.a.bb.bb.b..bab....a.b..ba.......bbbb...b.b.b..b..bb.
+bb.b..bbb.....b.abb.bb.b......a.aaba.bb.b...b.b..bbbaab.a...babab.b..ab.ab.bpbb..aba.a.aab.b...abb.
+..bb..b..pb..b...babbba.a.....b.aaa..ba.bbba..b.a...ba.b.b..bab.ba...........b.b..bbaabba...b..babb
+.p....a.....a.b....bbaabbb.aa..b...ab...a..ba.ba.b.a.........b.pb..a.b.bbaba.bb..a.ba.a.bbab..bbapb
+.a.b...a.....ab.babbbb.a.bb...b....b..b...bb.bbbb......bba.ab.a.ab.baa...b..bbb.....bb...bb.bbb..ba
+..b....ba.a.bab.bbbbb.b.bb......bba..b.bb..a.b....b.abb.a.ba.baa.b...a.pb.apb......b..bb.ba.a......
+bab..ab...b..b..b.bbbbb...aab...b..b..a...abbabbapb.....bb.babbb....b......bb.....a...bbbba..b...ba
+.b.a...bb.bb..a..b.bb.a.b...ab.....aaba.ap..b.a.a.a.aabb.b..b.a.bb.ab..a...aabab..b.b.b....b..p.b..
+b.b.bb.b...b...aa...b..b.b.ba.bbpa.abb.a..b...bba.b.bb.b.bbba..b...a..b..bb..b.aa.bba....abb.ab....
+a.ba..aa.ba.bba...bbb..b.b...a....bba.bba....b.bbb.b......ba.b.abba.b...bb..b......bbbb...bbbb.b...
+ab.b....bb.bb.b.a...a.bba...a.b.bab.b.ab.abb..bb.bab.a..ab..ab.b.bab..aba...a.p.....a......bb.b....
+a.b....b..bb.b..b.....a.ab...abbb...b.b..b.b..b.....bb.ba...bbabapab.ab...ab...aa..bb...b.abb..bbbb
+..ab..b.ba..b.a.aabb.bbb..ba.bbb..b....abaa..bbb..b.....baa.b.b..ba.ba.b...abbab.....bb..bbb.b..a.a
+.b..ba.......a....a..b...b.bba..bbbbb...b..b..a...aab..b.babbb...b.bb.b..a.a.bbb.b..b.bbb.abab..b..
+..b.b.....b......abbb..aa.bb.b..bbbb...b...pbb.b.a.aa.....a.bb.....aabb..bbbbb......a.bb.b.b.bb..b.
+...a.a....b..b.b..a.ba..ba..ba.bb.a.bb..b.b.b....bab.a...b.ba.......b.....baa..ab.ab..bbbb.b..b...b
+bbb.ba..aa.......bb.b..bbb..baa.ab.bbb......b.bbb.aa.bbb.b.b.bb.b.baa....b...b..b..b...a...aa....b.
+..bb.b....bba...a.b..b..b....p..ab..ba.a......b....b...b...b..aba..ba....b...a.a..bbbbbb..b.b..a.a.
+a....b..a.b.a.b..a.b..a..bb.bb.ab.bb..b.b.b.b..ba..b....b.b.......b.ba..b...bb..p....ab.a.a.bb....a
+.b..b......b.....b.b.bbba...abbb...bb........bb..b.b.....b.bbb.b.aa..a.bap..ba..bb.b...bb..ab.....b
+a.abbb...a..a..b..a.bbb..b.....a..abab.bbbb..bba..ab...bb....b...ab...a...a..ba..a....babbb.babb...
+a.b.bbbaaabbb.b..bb.....aba.baba.b..b..b..a.....b.ab.......b.bb.b...a.......bab.a.aabb.bbba..b.b..a
+95
+0 63 17 84
+70 1 65 65
+28 61 50 70
+3 76 91 13
+37 17 8 29
+28 22 79 87
+4 0 37 73
+96 73 79 28
+20 34 65 84
+13 25 92 20
+78 76 14 10
+13 71 58 81
+6 94 64 79
+62 28 4 30
+26 58 49 42
+84 41 30 52
+34 5 49 31
+53 9 23 89
+80 1 1 41
+30 22 75 92
+62 63 86 21
+49 21 4 25
+84 94 52 86
+13 76 76 36
+34 81 21 8
+59 93 1 95
+30 66 54 20
+85 32 9 64
+29 20 89 11
+32 76 29 67
+4 76 54 45
+40 19 9 44
+63 55 37 54
+91 43 22 32
+0 66 22 30
+1 53 66 18
+43 38 18 23
+65 73 41 26
+59 87 92 39
+35 45 38 23
+57 49 76 51
+45 81 34 80
+38 12 15 4
+82 75 52 74
+9 6 17 20
+73 27 92 75
+62 50 76 90
+62 32 19 0
+36 25 38 59
+25 52 7 24
+9 92 7 56
+13 44 93 90
+67 22 92 45
+72 72 49 97
+5 59 78 49
+13 80 13 62
+76 43 7 69
+36 44 33 48
+17 76 19 86
+76 46 71 95
+35 79 14 36
+68 59 83 50
+57 30 56 12
+46 86 18 49
+44 10 42 13
+74 41 71 17
+2 39 37 56
+59 27 81 18
+37 23 55 64
+28 57 18 40
+35 95 71 83
+80 97 49 83
+70 14 68 8
+87 78 91 98
+88 65 3 4
+48 53 91 27
+52 83 59 21
+11 53 25 32
+1 46 29 35
+40 34 93 60
+64 55 88 97
+95 80 84 75
+79 9 66 28
+21 67 76 17
+63 68 30 46
+83 49 73 37
+32 1 93 44
+38 86 33 88
+15 22 96 51
+66 97 75 34
+94 29 50 55
+34 35 90 84
+82 71 18 31
+80 63 89 60
+11 58 15 89
