@@ -88,6 +88,20 @@ def read_input(filename):
         "plainCells": plainCells
     }
 
+def inBounds(row,col,rows,cols): # don't let BFS move off the board
+    return (0 <= row < rows) and (0 <= col < cols)
+
+def isPerimeter(row, col, rows, cols):
+    return row == 0 or col == 0 or row == rows-1 or col == cols-1
+
+def isWalkable(tile, position, wallSet):
+    if position in wallSet:
+        return False
+    if tile == WATER:
+        return False
+    return True
+
+
 #sanity check
 def main():
     try:

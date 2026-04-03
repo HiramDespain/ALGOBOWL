@@ -18,8 +18,8 @@ import Verifier
 #mst????? (# of connections b/w communities are edge weights)
 
 #or maybe sim annealing? to do this somehow?
-
+'''
 class CommieSolve:
     
     def netxToIgraph(self, nGraph: nx.MultiGraph):
-
+'''
