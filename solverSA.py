@@ -11,8 +11,8 @@ if it's not better we might still accept it based on the temperature, early on w
 and we allow these 'bad' moves so we don't get stuck in a local bad solution, then, eventually we become more and more
 strict and only accept good moves.
 '''
-# This code is identical to the start of MapGraph which made me think I should import that file and use that code rather then rewriting it, 
-# but I was getting very confused on how to extract only what I wanted:( sorry this is not best standards...
+
+from collections import deque
 
 HORSE = 'H'
 BEES = 'b'
@@ -101,17 +101,84 @@ def isWalkable(tile, position, wallSet):
         return False
     return True
 
+'''
+BFS - reachability of the horse given some current walls 
+Run BFS from horse to find every tile the horse can reach, 
+if a reachable tile isPerimeter, then the solution is invalid
+aka the horse is no longer enclosed.
+'''
+def reachableTiles(problem, wallSet):
+    rows = problem["rows"]
+    cols = problem["cols"]
+    grid = problem["grid"]
+    horsePos = problem["horsePos"]
+    portalMap = problem["portalMap"]
+
+    visited = set()
+    queue = deque()
+
+    visited.add(horsePos)
+    queue.append(horsePos)
+
+    while queue:
+        currentRow, currentCol = queue.popleft() 
+        directions = ["up", "down", "left", "right"]
+
+        for direction in directions:
+            if direction == "up":
+                newRow = currentRow - 1
+                newCol = currentCol
+            elif direction == "down":
+                newRow = currentRow + 1
+                newCol = currentCol
+            elif direction == "left":
+                newRow = currentRow
+                newCol = currentCol - 1
+            elif direction == "right":
+                newRow = currentRow
+                newCol = currentCol + 1
+           
+            #bound checkign
+            if not inBounds(newRow, newCol, rows, cols):
+                continue
+            newPos = (newRow, newCol)
+
+            if newPos in visited:
+                continue
+
+            tile = grid[newRow][newCol]
+
+            if not isWalkable(tile, newPos, wallSet):
+                continue
+
+            visited.add(newPos)
+            queue.append(newPos)
+
+        #if current tile is portal, visit its pair
+        currentPos = (currentRow, currentCol)
+        if currentPos in portalMap:
+            pairedPortal = portalMap[currentPos]
+
+            if pairedPortal not in visited and pairedPortal not in wallSet:
+                visited.add(pairedPortal)
+                queue.append(pairedPortal)
+
+    return visited
+
 
 #sanity check
 def main():
     try:
-        test = read_input("TestInputs/ut1.in")
+        test = read_input("TestInputs/dummy.in")
+        reachable = reachableTiles(test, test["initialWalls"])
         print("Rows:", test["rows"])
         print("Cols:", test["cols"])
         print("Horse:", test["horsePos"])
         print("Initial walls:", len(test["initialWalls"]))
         print("Wall buget:", test["maxWalls"])
         print("Portal pairs:", len(test["portalMap"]) // 2)
+        print("Reachable tiles:", len(reachable))
+        print(reachable)
     except Exception as e:
         print("Something failed: ", e)
 
