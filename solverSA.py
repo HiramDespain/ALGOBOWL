@@ -164,6 +164,29 @@ def reachableTiles(problem, wallSet):
                 queue.append(pairedPortal)
 
     return visited
+wallSet = set() #SA will randomly change it
+
+#VALID FUNCT HERE
+def validSol(problem, wallSet):
+    if len(wallSet) > problem["maxWalls"]:
+        return False
+    reachable = reachableTiles(problem, wallSet)
+    
+    for r,c in reachable:
+        if isPerimeter(r,c, problem["rows"], problem["cols"]):
+            return False
+        return True
+
+def score(problem, wallSet):
+    reachable = reachableTiles(problem, wallSet)
+    #NEED TO ADD HUGE PENALTIES FOR INVALID STATES (WALL CONFIGS) SO SA DOESNT USE THEM
+    total = 0
+    for r, c in reachable:
+        tile = problem["grid"][r][c] #char at position (r,c)
+        total += TILE_SCORE[tile]
+
+    return total
+
 
 
 #sanity check
