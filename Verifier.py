@@ -10,7 +10,7 @@ class Verifier:
         BEES: -4,
         APPLE: 11,
         CHERRY: 4,
-        PLAIN: 1,
+        PLAIN: 1, 
         PORTAL: 1
     }
 

@@ -6,6 +6,7 @@ test.py is just garbage ig idk
 
 I told Judith I wouldn't work on this any further until break starts, 
 so I am including this todo list so I can remember what changes I wanted to implement
+^^ WHICH WAS CLEARLY VIOLATED!
 
 TODO:
  - Overhaul Verifier so it uses exceptions and try catch things instead of the weird boolean logic I have there
