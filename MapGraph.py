@@ -1,6 +1,6 @@
 from networkx import *
 from typing import Self, Optional
-
+#import networkx
 import sys
 
 '''

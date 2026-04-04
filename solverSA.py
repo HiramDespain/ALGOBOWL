@@ -11,7 +11,11 @@ if it's not better we might still accept it based on the temperature, early on w
 and we allow these 'bad' moves so we don't get stuck in a local bad solution, then, eventually we become more and more
 strict and only accept good moves.
 '''
-
+import sys
+import random
+import math
+from Verifier import Verifier
+from MapGraph import MapGraph
 from collections import deque
 
 HORSE = 'H'
@@ -164,22 +168,22 @@ def reachableTiles(problem, wallSet):
                 queue.append(pairedPortal)
 
     return visited
-wallSet = set() #SA will randomly change it
 
-#VALID FUNCT HERE
 def validSol(problem, wallSet):
     if len(wallSet) > problem["maxWalls"]:
         return False
     reachable = reachableTiles(problem, wallSet)
-    
+
     for r,c in reachable:
         if isPerimeter(r,c, problem["rows"], problem["cols"]):
             return False
-        return True
+    return True
 
 def score(problem, wallSet):
+    if not validSol(problem, wallSet):
+        return  (-sys.maxsize - 1) #most negative value so SA does not pick this
+    
     reachable = reachableTiles(problem, wallSet)
-    #NEED TO ADD HUGE PENALTIES FOR INVALID STATES (WALL CONFIGS) SO SA DOESNT USE THEM
     total = 0
     for r, c in reachable:
         tile = problem["grid"][r][c] #char at position (r,c)
@@ -187,12 +191,91 @@ def score(problem, wallSet):
 
     return total
 
+wallSet = set() #SA will randomly change it
+ 
+def changeWalls(problem, wallSet):
+    newWalls = set(wallSet)
+    moveType = random.choice(["add", "remove"])
 
+    if moveType == "add":
+        candidates = list(problem["plainCells"])  #we can place a wall
+        if candidates:
+            wallToAdd = random.choice(candidates)
+            if wallToAdd not in newWalls: #no dups
+                newWalls.add(wallToAdd)
+
+    elif moveType == "remove":
+        if newWalls:
+            wallToRemove = random.choice(list(newWalls))
+            newWalls.remove(wallToRemove)
+    return newWalls
+
+
+def simulatedAnnealing(problem):
+    currentWalls = set(problem["initialWalls"])
+    currentScore = score(problem, currentWalls)
+
+    bestWalls = set(currentWalls)
+    bestScore = currentScore
+
+    temperature = 10.0 #we need to be tunning this 
+    coolingRate = 0.995 #this also can be modified
+
+    while temperature > 0.1:
+        wallState = changeWalls(problem, currentWalls) #i dont like the name state but i dont know what else to call it
+        scoreState = score(problem, wallState) #score of the current iteration  ^^
+
+        delta = scoreState - currentScore
+
+        if delta >= 0: #better solution
+            currentWalls = wallState
+            currentScore = scoreState
+        else:
+            acceptanceProb = math.exp(delta / temperature)
+            if random.random() < acceptanceProb: #accept
+                currentWalls = wallState
+                currentScore = scoreState
+
+        if currentScore > bestScore: #keep track
+            bestWalls = set(currentWalls)
+            bestScore = currentScore
+
+        temperature *= coolingRate
+
+    return bestWalls, bestScore
+
+def outputGrid(problem, wallSet):
+    rows = problem["rows"]
+    cols = problem["cols"]
+    originalGrid = problem["grid"]
+
+    outputGrid = []
+    
+    for r in range(rows):
+        newRow = []
+        for c in range(cols):
+            if (r,c) in wallSet:
+                newRow.append(WALL)
+            else:
+                if originalGrid[r][c] == WALL:
+                    newRow.append(PLAIN)
+                else:
+                    newRow.append(originalGrid[r][c])
+        outputGrid.append(newRow)
+    return outputGrid
+
+  
+def writeOutput(outFile,bestScore,outputGrid):
+        with open(outFile, 'w', encoding="utf-8") as oFile:
+            oFile.write(str(bestScore) + "\n")
+            for rowNum in outputGrid:
+                oFile.write("".join(rowNum) + "\n")
+    
 
 #sanity check
 def main():
     try:
-        test = read_input("TestInputs/dummy.in")
+        test = read_input("TestInputs/ut1.in")
         reachable = reachableTiles(test, test["initialWalls"])
         print("Rows:", test["rows"])
         print("Cols:", test["cols"])
@@ -202,6 +285,14 @@ def main():
         print("Portal pairs:", len(test["portalMap"]) // 2)
         print("Reachable tiles:", len(reachable))
         print(reachable)
+
+        bestWalls, bestScore = simulatedAnnealing(test)
+        outputGridRes = outputGrid(test, bestWalls)
+        writeOutput("saOutput.txt", bestScore, outputGridRes)
+
+        print("best score:", bestScore)
+
+
     except Exception as e:
         print("Something failed: ", e)
 
