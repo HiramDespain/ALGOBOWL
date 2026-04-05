@@ -14,6 +14,8 @@ strict and only accept good moves.
 import sys
 import random
 import math
+
+from numpy import histogramdd
 from Verifier import Verifier
 from MapGraph import MapGraph
 from collections import deque
@@ -57,7 +59,7 @@ def read_input(filename):
             p2 = (r2,c2)
 
             if p1 in usedPortals or p2 in usedPortals:
-                raise ValueError(f"Duplicate coordinates detected")
+                raise ValueError(f"Duplicate coordinates detected {p1} or {p2}")
             
             usedPortals.add(p1)
             usedPortals.add(p2)
@@ -98,8 +100,11 @@ def inBounds(row,col,rows,cols): # don't let BFS move off the board
 def isPerimeter(row, col, rows, cols):
     return row == 0 or col == 0 or row == rows-1 or col == cols-1
 
+def tileIsPerimeter(problem, tile):
+    return isPerimeter(tile[0], tile[1], problem["rows"], problem["cols"])
+
 def isWalkable(tile, position, wallSet):
-    if position in wallSet:
+    if position in wallSet or tile == WALL:
         return False
     if tile == WATER:
         return False
@@ -127,7 +132,8 @@ def reachableTiles(problem, wallSet):
     while queue:
         currentRow, currentCol = queue.popleft() 
         directions = ["up", "down", "left", "right"]
-
+        newRow: int = 0
+        newCol: int = 0
         for direction in directions:
             if direction == "up":
                 newRow = currentRow - 1
@@ -142,7 +148,7 @@ def reachableTiles(problem, wallSet):
                 newRow = currentRow
                 newCol = currentCol + 1
            
-            #bound checkign
+            #bound checking
             if not inBounds(newRow, newCol, rows, cols):
                 continue
             newPos = (newRow, newCol)
@@ -168,6 +174,13 @@ def reachableTiles(problem, wallSet):
                 queue.append(pairedPortal)
 
     return visited
+
+def enclosedHorse(problem, wallSet) -> bool:
+    reachable = reachableTiles(problem, wallSet)
+    for tile in reachable:
+        if not tileIsPerimeter(problem, tile):
+            return False
+    return True
 
 def validSol(problem, wallSet):
     if len(wallSet) > problem["maxWalls"]:
@@ -196,11 +209,16 @@ wallSet = set() #SA will randomly change it
 def changeWalls(problem, wallSet):
     newWalls = set(wallSet)
     moveType = random.choice(["add", "remove"])
-
+    horsePos = problem["horsePos"]
     if moveType == "add":
         candidates = list(problem["plainCells"])  #we can place a wall
         if candidates:
             wallToAdd = random.choice(candidates)
+            
+            ##improve wall placement such that it works better on random base maps.(enclose horse)
+            # Thinking of also placing walls next to wall candidate to imporve chances of connecting to other walls
+            #
+
             if wallToAdd not in newWalls: #no dups
                 newWalls.add(wallToAdd)
 
@@ -222,19 +240,22 @@ def simulatedAnnealing(problem):
     coolingRate = 0.995 #this also can be modified
 
     while temperature > 0.1:
-        wallState = changeWalls(problem, currentWalls) #i dont like the name state but i dont know what else to call it
-        scoreState = score(problem, wallState) #score of the current iteration  ^^
+        proposedWalls = changeWalls(problem, currentWalls) #i dont like the name state but i dont know what else to call it
+        proposedScore = score(problem, proposedWalls) #score of the current iteration  ^^
 
-        delta = scoreState - currentScore
+        delta = proposedScore - currentScore
 
-        if delta >= 0: #better solution
-            currentWalls = wallState
-            currentScore = scoreState
+        if delta >= 0 and enclosedHorse(problem, proposedWalls): #better solution
+            print("PS: ", proposedScore)
+            print("CW: ", currentWalls)
+            print("PW: ", proposedWalls)
+            currentWalls = proposedWalls
+            currentScore = proposedScore
         else:
             acceptanceProb = math.exp(delta / temperature)
             if random.random() < acceptanceProb: #accept
-                currentWalls = wallState
-                currentScore = scoreState
+                currentWalls = proposedWalls
+                currentScore = proposedScore
 
         if currentScore > bestScore: #keep track
             bestWalls = set(currentWalls)
@@ -275,7 +296,7 @@ def writeOutput(outFile,bestScore,outputGrid):
 #sanity check
 def main():
     try:
-        test = read_input("TestInputs/ut1.in")
+        test = read_input("okay.txt")
         reachable = reachableTiles(test, test["initialWalls"])
         print("Rows:", test["rows"])
         print("Cols:", test["cols"])
@@ -288,7 +309,7 @@ def main():
 
         bestWalls, bestScore = simulatedAnnealing(test)
         outputGridRes = outputGrid(test, bestWalls)
-        writeOutput("saOutput.txt", bestScore, outputGridRes)
+        writeOutput("saOkay.txt", bestScore, outputGridRes)
 
         print("best score:", bestScore)
 
