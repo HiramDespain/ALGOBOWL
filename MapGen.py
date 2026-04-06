@@ -29,8 +29,8 @@ def genNotPortal(h: int, w: int) -> tuple[int, int]:
 
 
 TYPES = [".", "a", ".", ".", "#", "#", "."]
-width: int = 99
-height: int = 99
+width: int = 100
+height: int = 100
 maxWalls: int = 1000
 graph: nx.MultiGraph = nx.MultiGraph()
 prepTable: list[list[str]] = []
