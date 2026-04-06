@@ -38,6 +38,7 @@ TILE_SCORE = {
 
 def read_input(filename):
     with open(filename, 'r') as inputFile:
+
         maxWalls = int(inputFile.readline().strip())
         rows, cols = map(int,inputFile.readline().split())
         grid = []
@@ -49,7 +50,7 @@ def read_input(filename):
         portalPairCount = int(inputFile.readline().strip())
         portalMap = {}
         usedPortals = set()
-
+        
         for _ in range(portalPairCount):
             r1, c1, r2, c2 = map(int, inputFile.readline().split())
             
@@ -69,6 +70,7 @@ def read_input(filename):
     horsePos = None
     initialWalls = set()
     plainCells = set()
+    wallSpot = set()
 
     for r in range(rows):
         for c in range(cols):
@@ -80,6 +82,12 @@ def read_input(filename):
                 initialWalls.add((r,c))
             elif tile == PLAIN:
                 plainCells.add((r,c))
+            if tile == WALL:
+                initialWalls.add((r,c))
+                wallSpot.add((r,c))
+            elif tile == PLAIN:
+                initialWalls.add((r,c))
+                wallSpot.add((r,c))
 
     return {
         "maxWalls": maxWalls, 
@@ -89,7 +97,8 @@ def read_input(filename):
         "portalMap": portalMap,
         "horsePos": horsePos,
         "initialWalls": initialWalls,
-        "plainCells": plainCells
+        "plainCells": plainCells,
+        "wallSpot": wallSpot
     }
 
 def inBounds(row,col,rows,cols): # don't let BFS move off the board
@@ -194,20 +203,22 @@ def score(problem, wallSet):
 wallSet = set() #SA will randomly change it
  
 def changeWalls(problem, wallSet):
-    newWalls = set(wallSet)
-    moveType = random.choice(["add", "remove"])
+    maxTries = 100 #this number was provided by Hiram lol
+    for _ in range(maxTries):
+        newWalls = set(wallSet)
+        moveType = random.choice(["add", "remove"])
+        
+        if moveType == "add":
+            candidates = list(problem["wallSpot"] - newWalls)  #we can place a wall
+            if candidates:
+                wallToAdd = random.choice(candidates)
+                if wallToAdd not in newWalls: #no dups
+                    newWalls.add(wallToAdd)
 
-    if moveType == "add":
-        candidates = list(problem["plainCells"])  #we can place a wall
-        if candidates:
-            wallToAdd = random.choice(candidates)
-            if wallToAdd not in newWalls: #no dups
-                newWalls.add(wallToAdd)
-
-    elif moveType == "remove":
-        if newWalls:
-            wallToRemove = random.choice(list(newWalls))
-            newWalls.remove(wallToRemove)
+        elif moveType == "remove":
+            if newWalls:
+                wallToRemove = random.choice(list(newWalls))
+                newWalls.remove(wallToRemove)
     return newWalls
 
 
