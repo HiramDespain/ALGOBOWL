@@ -27,10 +27,10 @@ def genNotPortal(h: int, w: int) -> tuple[int, int]:
     return loc
 
 
-TYPES = [".", "b", "b", "a", ".", ".", "."]
-width: int = 99
-height: int = 99
-maxWalls: int = 10
+TYPES = [".", "a", ".", ".", "#", "#", "."]
+width: int = 25
+height: int = 25
+maxWalls: int = 1000
 graph: nx.MultiGraph = nx.MultiGraph()
 prepTable: list[list[str]] = []
 portalPairs: list[tuple[tuple[int, int], tuple[int, int]]] = []
@@ -41,20 +41,21 @@ for rowNum in range(height):
     for colNum in range(width):
         prepTable[rowNum].append(random.choice(TYPES))
 
-prepTable[49][49] = "H"
-prepTable[49][50] = "W"
-prepTable[50][49] = "W"
-prepTable[48][49] = "W"
-prepTable[49][48] = "W"
+Hr = 13
+Hc = 13
+prepTable[Hr][Hc] = "H"
+prepTable[Hr-1][Hc] = "W"
+prepTable[Hr+1][Hc] = "W"
+prepTable[Hr][Hc-1] = "W"
+prepTable[Hr][Hc+1] = "W"
 
-portalCount: int = random.randint(50, 200)
-portalCount = portalCount
+portalCount: int = random.randint(0, 0)
 
 for _ in range(portalCount):
     p1Loc = genNotPortal(height, width)
     prepTable[p1Loc[0]][p1Loc[1]] = "p"
     p2Loc = genNotPortal(height, width)
-    prepTable[p1Loc[0]][p1Loc[1]] = "p"
+    prepTable[p2Loc[0]][p2Loc[1]] = "p"
     portalPairs.append((p1Loc, p2Loc))
 
 
