@@ -3,6 +3,7 @@ from Verifier import Verifier
 import networkx as nx 
 import random
 import matplotlib.colors as mcolors
+import math
 
 ''' Used for ouputting a input in the correct format (assuming the portalpair and table are all correctly generated)
 '''
@@ -28,8 +29,8 @@ def genNotPortal(h: int, w: int) -> tuple[int, int]:
 
 
 TYPES = [".", "a", ".", ".", "#", "#", "."]
-width: int = 25
-height: int = 25
+width: int = 99
+height: int = 99
 maxWalls: int = 1000
 graph: nx.MultiGraph = nx.MultiGraph()
 prepTable: list[list[str]] = []
@@ -41,8 +42,8 @@ for rowNum in range(height):
     for colNum in range(width):
         prepTable[rowNum].append(random.choice(TYPES))
 
-Hr = 13
-Hc = 13
+Hr = math.floor(height/2)
+Hc = math.floor(width/2)
 prepTable[Hr][Hc] = "H"
 prepTable[Hr-1][Hc] = "W"
 prepTable[Hr+1][Hc] = "W"
