@@ -28,8 +28,8 @@ print(Verifier.verify_graph(empty, soln))
 
 
 
-soln.outGraphAsSoln("out.txt")
-empty.outGraphAsBase("in.txt")
+soln.outGraphAsSoln("random/out.txt")
+empty.outGraphAsBase("random/in.txt")
 '''
 testgraph = MapGraph("TestInputs/st1.in")
 
