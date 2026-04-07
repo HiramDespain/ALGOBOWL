@@ -1,4 +1,4 @@
 __pycache__/
 .venv/
-.AllOutputs/
-./run_solver_folder/
+AllOutputs/
+run_solver_folder/
