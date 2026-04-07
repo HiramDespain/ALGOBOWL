@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil 
 from Soln import Soln
 import time
+import sys
 
 '''SETUP'''
 infile: str  = "AllInputs/" + ''
@@ -87,7 +88,7 @@ def runOnManyll(shots: int, types: set[str], files: list[str]):
     return final_results
 
 def runOnManyllbetter(shots: int, types: set[str], files: list[str]):
-    cores_to_use = mulpros.cpu_count() - 2
+    cores_to_use = mulpros.cpu_count() - 3
     
     manager = mulpros.Manager()
     results_dict = manager.dict()
@@ -151,20 +152,7 @@ def format_run_solver_folder():
         path = Path(name)
         path.mkdir(exist_ok=True)
 
-def main():
-    testTypes: set[str] = set()
-    testTypes.add("SA")
-    #runTestSuite(1000, testTypes, "AllInputs/input_group1162.txt")
-    inputDir = Path("AllInputs")
-    inputFiles: list[str] = [str(f) for f in inputDir.glob("*.txt")]
-
-    #THESE ARE FILES THAT ALREADY HAVE REALLY GOOD SOLUTIONS, or they break things
-    solvedFiles = set([ "AllInputs/input_group1193.txt", "AllInputs/input_group1188.txt"])
-    inputFiles.remove(AllInputs/input_group1204.txt")
-    for file in solvedFiles:
-        inputFiles.remove(file)
-    results = runOnManyllbetter(1000, testTypes, inputFiles)
-
+def handle_output(results):
     for inPath in results:
         if isinstance(results[inPath], Soln):
             outPath:str = makeOutput(inPath)
@@ -176,9 +164,44 @@ def main():
                 with open(outPath, 'r') as of:
                     currScore: int = int(of.readline().strip())
                     if currScore < results[inPath].score:
+                        print("replacing: " + inPath )
+                        print("Old Score: " + str(currScore) + "  New Score: " + str(results[inPath].score))
                         shutil.copyfile(results[inPath].outFile, outPath)
         
 
 
+def main():
+    testTypes: set[str] = set()
+    testTypes.add("SA")
+    #runTestSuite(1000, testTypes, "AllInputs/input_group1162.txt")
+    inputDir = Path("AllInputs")
+    inputFiles: list[str] = [str(f) for f in inputDir.glob("*.txt")]
+
+    #THESE ARE FILES THAT ALREADY HAVE REALLY GOOD SOLUTIONS, or they break things
+    solvedFiles = set([ "AllInputs/input_group1193.txt", "AllInputs/input_group1188.txt"])
+    
+   ##These ones are just really slow, so I pulled them out 
+    inputFiles.remove("AllInputs/input_group1204.txt")
+    inputFiles.remove("AllInputs/input_group1183.txt")
+    inputFiles.remove("AllInputs/input_group1173.txt")
+    inputFiles.remove("AllInputs/input_group1166.txt")
+
+    for file in solvedFiles:
+        inputFiles.remove(file)
+    results = runOnManyllbetter(1000, testTypes, inputFiles)
+
+    handle_output(results)
+
+
+
 if __name__ == "__main__":
-   main()
+    if len(sys.argv) == 1:
+        main()
+
+    else:
+        inputFiles= ["AllInputs/input_group1183.txt"]
+        testTypes: set[str] = set()
+        testTypes.add("SA")
+        results = runOnManyllbetter(10000, testTypes, inputFiles)
+        handle_output(results)
+
