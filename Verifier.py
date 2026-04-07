@@ -79,8 +79,10 @@ class Verifier:
 
         for rowNum in range(base._height):
             for colNum in range(base._width):
-                if soln._prepTable[rowNum][colNum] == WALL and base._prepTable[rowNum][colNum] != PLAIN:
-                    print(f"There is a wall ({WALL}) placed on an invalid tile ({base._prepTable[rowNum][colNum]}) at loc ({rowNum}, {colNum})")
+                solnTile = soln._prepTable[rowNum][colNum]
+                baseTile = base._prepTable[rowNum][colNum]
+                if solnTile == WALL and baseTile != WALL and baseTile != PLAIN:
+                    print(f"There is a wall ({WALL}) placed on an invalid tile ({baseTile}) at loc ({rowNum}, {colNum})")
                     return False 
         return True
         

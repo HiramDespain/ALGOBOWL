@@ -1,14 +1,8 @@
-import sys
-import io
 import os
 import gc
 import ctypes
-import MapGraph as mg 
-import Verifier as v 
 import solverSA as sas 
 import multiprocessing as mulpros
-from contextlib import redirect_stdout
-from typing import cast
 from pathlib import Path
 import shutil 
 from Soln import Soln
@@ -19,8 +13,6 @@ infile: str  = "AllInputs/" + ''
 outfile: str = 'AllOutputs/' + ''
 intermediateLoc: str = "run_solver_folder"
 
-#These f-strings are the python 'commands' within this doc to run each solver
-SA = "sas.runSolve('{infile}', '{outfile}')"
 
 '''NON-PARALLELIZED FUNCTIONS'''
 def makeTempOut(infile: str, i: int = 0) -> str:
@@ -34,16 +26,6 @@ def makeOutput(infile: str):
 def runTest(infile: str, type: str, fNum: int) -> Soln:
     outfile = "random/st1.out"
     outfile = makeTempOut(infile, fNum)
-    '''
-    command = type.format(infile=infile, outfile=outfile) #update the cmd string to use the correct variables
-    exec_globals = {"sas": sas}
-    exec_locals: dict[str, Soln] = {}
-
-    exec(f"result = {command}", exec_globals, exec_locals) #ask me in person
-    
-
-    solution = cast(Soln, exec_locals.get("result")) #it wouldn't believe me that they would be of type Soln, so I had to force it to believe me
-    '''
     solution = sas.runSolve(infile, outfile)
 
     return solution
@@ -153,9 +135,6 @@ def runWrapper(shots, types, f, results_dict):
     result = runTestSuite(shots, types, f)
     results_dict[f] = result
 
-
-
-
 '''MAIN AND THINGS'''
 def cleanup_memory():
     gc.collect()
@@ -174,11 +153,16 @@ def format_run_solver_folder():
 
 def main():
     testTypes: set[str] = set()
-    testTypes.add(SA)
+    testTypes.add("SA")
     #runTestSuite(1000, testTypes, "AllInputs/input_group1162.txt")
     inputDir = Path("AllInputs")
     inputFiles: list[str] = [str(f) for f in inputDir.glob("*.txt")]
 
+    #THESE ARE FILES THAT ALREADY HAVE REALLY GOOD SOLUTIONS, or they break things
+    solvedFiles = set([ "AllInputs/input_group1193.txt", "AllInputs/input_group1188.txt"])
+    inputFiles.remove(AllInputs/input_group1204.txt")
+    for file in solvedFiles:
+        inputFiles.remove(file)
     results = runOnManyllbetter(1000, testTypes, inputFiles)
 
     for inPath in results:
