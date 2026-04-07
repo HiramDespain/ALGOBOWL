@@ -1,4 +1,5 @@
 import MapGraph as m
+import MapDisplay as md
 from Verifier import Verifier
 import networkx as nx 
 import random
@@ -28,9 +29,9 @@ def genNotPortal(h: int, w: int) -> tuple[int, int]:
     return loc
 
 
-TYPESNEG = ["b", "b", ".", "b", "b", "#", "."]
-TYPESPOS = [".", "c", ".", "c", "#", "#", "."]
-TYPESNUT = [".", "#", ".", "#", "#", "#", "."]
+TYPESNEG = ["b", "b", ".", "b", ".", ".", "."]
+TYPESPOS = [".", "c", ".", "a", ".", "#", "."]
+TYPESNUT = [".", "#", ".", ".", ".", "#", "."]
 width: int = 100
 height: int = 100
 maxWalls: int = 1000
@@ -39,7 +40,7 @@ prepTable: list[list[str]] = []
 portalPairs: list[tuple[tuple[int, int], tuple[int, int]]] = []
 
 ##ignore the q ramblins
-for rowNum in range(height+1):
+for rowNum in range(height):
     prepTable.append([])
     for colNum in range(width):
         ##place neg horse squares over everything
@@ -95,25 +96,5 @@ for _ in range(portalCount):
 outGraphAsBase("okay.txt")
 
 base = m.MapGraph("okay.txt")
-soln = m.MapGraph("heh.txt", base)
 
-print(Verifier.verify_graph(base, soln))
-
-
-import matplotlib.pyplot as plt
-from matplotlib import colors
-
-mapping = {'#': 0, '.': 1, 'p': 2, 'W': 3, 'a': 4, 'b': 5, 'c': 6, 'H': 7}
-color_list = ['blue', 'green', 'black', 'grey', 'yellow', 'brown', 'red', 'white']
-
-numeric_grid = [[mapping[char] for char in row] for row in prepTable]
-
-cmap = colors.ListedColormap(color_list)
-
-norm = colors.BoundaryNorm(boundaries=range(len(color_list) + 1), ncolors=len(color_list))
-
-plt.imshow(numeric_grid, cmap=cmap, norm=norm)
-
-plt.xticks([]) 
-plt.yticks([])
-plt.show()
+md.displayMap(base._prepTable, base._portalPairs)
