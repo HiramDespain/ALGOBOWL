@@ -1,22 +1,9 @@
-'''
-We'll *attempt* to use Simulated Annealing as the algorithm to solve the Horse Enclose problem.
-^^ it's called like that for a metallurgy analgy that's pretty cool.
-
-I can explain this better in person (or try to) , but the main idea is that simulated annealing tries 
-a bunch of random solutions and decides whether to pick those solutions or not based on the 
-temperature of the function (the temperature is how willing we are to accept bad solutions).
-We start with a valid solution (a very simple one), and then we make small changes to it (add/remove/move walls)
-then we check if the new solution is better (higher score), if it's better we always accept it, 
-if it's not better we might still accept it based on the temperature, early on when the temperature is high 
-and we allow these 'bad' moves so we don't get stuck in a local bad solution, then, eventually we become more and more
-strict and only accept good moves.
-'''
 import sys
 import random
 import math
 
-from Verifier import Verifier
-from MapGraph import MapGraph
+#from Verifier import Verifier
+#from MapGraph import MapGraph
 from collections import deque
 
 HORSE = 'H'
@@ -109,7 +96,7 @@ def tileIsPerimeter(problem, tile):
     return isPerimeter(tile[0], tile[1], problem["rows"], problem["cols"])
 
 def isWalkable(tile, position, wallSet):
-    if position in wallSet: #removed or tile == WALL
+    if position in wallSet:
         return False
     if tile == WATER:
         return False
@@ -238,9 +225,9 @@ def changeWalls(problem, wallSet):
                 wallToAdd = random.choice(addCandidates)
                 newWalls.remove(wallToRemove)
                 newWalls.add(wallToAdd)
-    return wallSet #return original solution if we dont find a better one
+    return newWalls #return a solution
 
-#I might need to add another function to buildInitialSolution
+
 def simulatedAnnealing(problem):
     currentWalls = set(problem["initialWalls"]) #created initial sol
     currentScore = score(problem, currentWalls) 
@@ -274,7 +261,6 @@ def simulatedAnnealing(problem):
             bestScore = currentScore
 
         temperature *= coolingRate
-
     return bestWalls, bestScore
 
 def outputGrid(problem, wallSet):
@@ -321,10 +307,11 @@ def main():
         print("Reachable tiles:", len(reachable))
         print(reachable)
         '''
+        '''
         print("Initial walls:", len(test["initialWalls"]))
         print("Wall buget:", test["maxWalls"])
         print("Initial valid?:", validSol(test, test["initialWalls"]))
-        print("Initial score:", score(test, test["initialWalls"]))
+        print("Initial score:", score(test, test["initialWalls"]))'''
         bestWalls, bestScore = simulatedAnnealing(test)
         outputGridRes = outputGrid(test, bestWalls)
         writeOutput("saOkay.txt", bestScore, outputGridRes)
