@@ -1,5 +1,7 @@
 import matplotlib.pyplot as plt
 from matplotlib import colors
+from MapGraph import MapGraph
+import sys
 
 
 def displayMap(table: list[list[str]], portalPairs) -> None:
@@ -30,3 +32,8 @@ def displayMap(table: list[list[str]], portalPairs) -> None:
     plt.xticks([]) 
     plt.yticks([])
     plt.show()
+
+
+if __name__ == "__main__":
+    mg = MapGraph(sys.argv[1])
+    displayMap(mg._prepTable, mg._portalPairs)

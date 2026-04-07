@@ -53,7 +53,7 @@ class MapGraph:
             #get first line
             if not base:
                 self._maxWalls: int = int(file.readline().strip())
-                self._width, self._height = map(int, file.readline().split())
+                self._height, self._width = map(int, file.readline().split())
             if base:
                 self._maxWalls = base._maxWalls
                 self._width = base._width

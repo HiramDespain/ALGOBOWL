@@ -6,6 +6,9 @@ import math
 #from MapGraph import MapGraph
 from collections import deque
 from MapDisplay import * 
+from run_solvers import Soln
+
+DEBUG = False
 
 HORSE = 'H'
 BEES = 'b'
@@ -183,29 +186,29 @@ def validSol(problem, wallSet):
 
     for r,c in reachable:
         if isPerimeter(r,c, problem["rows"], problem["cols"]):
-            print(f"the cel({r},{c}) is in perimeter {problem["rows"]}, {problem["cols"]}")
+            if DEBUG: print(f"the cel({r},{c}) is in perimeter {problem["rows"]}, {problem["cols"]}")
             return False
     return True
 
 def score(problem, wallSet):
     if not validSol(problem, wallSet):
-        displayMap(problem["portalMap"], "")
+        #displayMap(problem["portalMap"], "")
         return  (-sys.maxsize - 1) 
     
     reachable = reachableTiles(problem, wallSet)
-    print (f"this is reachable in score{reachable}")
+    if DEBUG: print(f"this is reachable in score{reachable}")
     total = 0
 
     for r, c in reachable:
-        print(f"this is r {r} and this is c {c} in r,c reachable")
+        if DEBUG: print(f"this is r {r} and this is c {c} in r,c reachable")
         tile = problem["grid"][r][c] #char at position (r,c)
         if tile == WALL:
             tile = PLAIN 
-            print(f"changing char W to .")
+            if DEBUG: print(f"changing char W to .")
         total += TILE_SCORE[tile]
         count =+ 1 
-        print(f"this is the number of count is r,c rachable{count}")
-        print(f"this is reachable{reachable}")
+        if DEBUG: print(f"this is the number of count is r,c rachable{count}")
+        if DEBUG: print(f"this is reachable{reachable}")
     return total
 
 #wallSet = set() #SA will randomly change it
@@ -218,14 +221,14 @@ def changeWalls(problem, wallSet):
         candidates = list(problem["wallSpot"] - newWalls)
         if candidates:
             newWalls.add(random.choice(candidates))
-            print (f"this is candidates {candidates}")
+            if DEBUG: print(f"this is candidates {candidates}")
 
 
     elif moveType == "remove":
         if newWalls:
             newWalls.remove(random.choice(list(newWalls)))
-    print (f"this is new walls{newWalls}")
-    print (f"this is wallset {wallSet}")
+    if DEBUG: print(f"this is new walls{newWalls}")
+    if DEBUG: print(f"this is wallset {wallSet}")
     return newWalls
 
 '''
@@ -277,9 +280,9 @@ def simulatedAnnealing(problem):
         delta = proposedScore - currentScore
 
         if delta >= 0: 
-            print("PS: ", proposedScore)
-            print("CW: ", currentWalls)
-            print("PW: ", proposedWalls)
+            if DEBUG: print("PS: ", proposedScore)
+            if DEBUG: print("CW: ", currentWalls)
+            if DEBUG: print("PW: ", proposedWalls)
             currentWalls = proposedWalls
             currentScore = proposedScore
         else:
@@ -321,6 +324,13 @@ def writeOutput(outFile,bestScore,outputGrid):
             oFile.write(str(bestScore) + "\n")
             for rowNum in outputGrid:
                 oFile.write("".join(rowNum) + "\n")
+
+def runSolve(infile: str, outfile: str) -> Soln:
+    inMap = read_input(infile)
+    bestWalls, bestScore = simulatedAnnealing(inMap)
+    outputGridRes = outputGrid(inMap, bestWalls)
+    writeOutput(outfile, bestScore, outputGridRes)
+    return Soln(outfile, bestScore)
     
 
 #sanity check
@@ -329,32 +339,32 @@ def main():
         test = read_input("random/ex")
         #test = read_input("TestInputs/ut1.in")
         reachable = reachableTiles(test, test["initialWalls"])
-        print (f"{reachable} this is reachable outside")
+        if DEBUG: print(f"{reachable} this is reachable outside")
         
         '''
-        print("Rows:", test["rows"])
-        print("Cols:", test["cols"])
-        print("Horse:", test["horsePos"])
-        print("Initial walls:", len(test["initialWalls"]))
-        print("Wall buget:", test["maxWalls"])
-        print("Portal pairs:", len(test["portalMap"]) // 2)
-        print("Reachable tiles:", len(reachable))
-        print(reachable)
+        if DEBUG: print("Rows:", test["rows"])
+        if DEBUG: print("Cols:", test["cols"])
+        if DEBUG: print("Horse:", test["horsePos"])
+        if DEBUG: print("Initial walls:", len(test["initialWalls"]))
+        if DEBUG: print("Wall buget:", test["maxWalls"])
+        if DEBUG: print("Portal pairs:", len(test["portalMap"]) // 2)
+        if DEBUG: print("Reachable tiles:", len(reachable))
+        if DEBUG: print(reachable)
         '''
         '''
-        print("Initial walls:", len(test["initialWalls"]))
-        print("Wall buget:", test["maxWalls"])
-        print("Initial valid?:", validSol(test, test["initialWalls"]))
-        print("Initial score:", score(test, test["initialWalls"]))'''
+        if DEBUG: print("Initial walls:", len(test["initialWalls"]))
+        if DEBUG: print("Wall buget:", test["maxWalls"])
+        if DEBUG: print("Initial valid?:", validSol(test, test["initialWalls"]))
+        if DEBUG: print("Initial score:", score(test, test["initialWalls"]))'''
         bestWalls, bestScore = simulatedAnnealing(test)
         outputGridRes = outputGrid(test, bestWalls)
         writeOutput("random/saOkay.txt", bestScore, outputGridRes)
 
-        #print("best score:", bestScore)
+        #if DEBUG: print("best score:", bestScore)
 
 
     except Exception as e:
-        print("Something failed: ", e)
+        if DEBUG: print("Something failed: ", e)
 
 if __name__ == "__main__":
     main()
