@@ -4,12 +4,23 @@ from MapDisplay import *
 
 
 #solved.printPortals()
-empty = MapGraph("TestInputs/ut1.in")
-print("making soln graph")
-soln = MapGraph("TestInputs/st1.2.in", empty)
+##empty = MapGraph("TestInputs/ut1.in")
+#rint("making soln graph")
+#oln = MapGraph("TestInputs/st1.2.in", empty)
 
-test = MapGraph("TestInputs/ut0.in")
-displayMap(soln._prepTable, soln._portalPairs)
+#est = MapGraph("TestInputs/ut0.in")
+#isplayMap(soln._prepTable, soln._portalPairs)
+
+##testing solution files
+##option1 = MapGraph("input1.txt")
+##option2 = MapGraph("input2.txt")
+option3 = MapGraph("input3.txt")
+##option4 = MapGraph("input4.txt")
+
+##displayMap(option1._prepTable, empty)
+##displayMap(option2._prepTable, empty)
+displayMap(option3._prepTable, "")
+##displayMap(option4._prepTable, empty)
 
 
 

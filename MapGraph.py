@@ -70,6 +70,8 @@ class MapGraph:
                     if tileType in self._key: #check if the tiletype is a tiletype
                         if tileType == WALL:
                             self._usedWalls += 1
+                        if tileType == PORTAL:
+                            print(rowNum, columnNum)
 
                         self._prepTable[rowNum][columnNum] = tileType
 
@@ -138,6 +140,10 @@ class MapGraph:
                 portalCount: int = int(file.readline().strip()) #get the number of portals
                 for _ in range(portalCount): #read in all of the portal pair 
                     p1r, p1c, p2r, p2c = map(int, file.readline().split())
+                    if self._prepTable[p1r][p1c] != 'p':
+                        print(f"uhoh no portal at {p1r}, {p1c}")
+                    if self._prepTable[p2r][p2c] != 'p':
+                        print(f"uhoh no portal at {p2r}, {p2c}")
                     portalPair: tuple[tuple[int, int], tuple[int, int]] = ((p1r, p1c), (p2r, p2c))
                     self._portalPairs.append(portalPair)
                     self._graph.add_edge(portalPair[0], portalPair[1])
