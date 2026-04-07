@@ -74,7 +74,7 @@ class MapGraph:
                         self._prepTable[rowNum][columnNum] = tileType
 
                     else: #if it is invalid, say smth
-                        print(f"bad tile type: {tileType} at {columnNum}, {rowNum}")
+                        print(f"bad tile type: {tileType} at {columnNum}, {rowNum}; rc: {rowContent}")
                         sys.exit(1)
 
             '''

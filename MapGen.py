@@ -39,11 +39,14 @@ prepTable: list[list[str]] = []
 portalPairs: list[tuple[tuple[int, int], tuple[int, int]]] = []
 
 ##ignore the q ramblins
-for rowNum in range(height):
+for rowNum in range(height+1):
     prepTable.append([])
     for colNum in range(width):
+        ##place neg horse squares over everything
+        if(rowNum >=32 and rowNum <= 65) and (colNum >= 32 and colNum <= 65): ##q13
+            prepTable[rowNum].append(random.choice(TYPESNEG))
         ##nastyyyyyyyyyy amount of if statements
-        if((rowNum >= 0 and rowNum <= 10) and (colNum >= 0 and colNum <= 10)): ##q1
+        elif((rowNum >= 0 and rowNum <= 10) and (colNum >= 0 and colNum <= 10)): ##q1
             prepTable[rowNum].append(random.choice(TYPESPOS))
         elif((rowNum >= 0 and rowNum <= 31) and (colNum >= 0 and colNum <= 31)): ##q2
             prepTable[rowNum].append(random.choice(TYPESNEG))
@@ -69,10 +72,7 @@ for rowNum in range(height):
             prepTable[rowNum].append(random.choice(TYPESNEG))
         elif((rowNum >= 63 and rowNum <= 99) and (colNum >= 0 and colNum <= 11)): ##q12
             prepTable[rowNum].append(random.choice(TYPESNUT))
-        
-        ##place neg horse squares over everything
-        if(rowNum >=32 and rowNum <= 65) and (colNum >= 32 and colNum <= 65): ##q13
-            prepTable[rowNum].append(random.choice(TYPESNEG))
+
 
 Hr = math.floor(height/2)
 Hc = math.floor(width/2)
