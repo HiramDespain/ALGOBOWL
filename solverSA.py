@@ -30,8 +30,8 @@ PORTAL = 'p'
 
 TILE_SCORE = {
     HORSE: 1, 
-    PLAIN:1, 
-    PORTAL:1,
+    PLAIN: 1, 
+    PORTAL: 1,
     APPLE: 11, 
     BEES: -4, 
     CHERRY: 4 
@@ -214,8 +214,7 @@ wallSet = set() #SA will randomly change it
  
 def changeWalls(problem, wallSet):
     maxTries = 100 #this number was provided by Hiram lol
-    possibleWallConfigs = [] #possible next wall configurations
-
+    newWalls = set()
     for _ in range(maxTries):
         newWalls = set(wallSet)
         moveType = random.choice(["add", "remove", "swap"])
