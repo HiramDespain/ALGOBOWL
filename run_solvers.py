@@ -197,4 +197,4 @@ def main():
 
 
 if __name__ == "__main__":
-    format_run_solver_folder()
+   main()
