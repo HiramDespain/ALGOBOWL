@@ -81,14 +81,11 @@ def read_input(filename):
                 horsePos = (r,c)
             elif tile == WALL:
                 initialWalls.add((r,c))
-            elif tile == PLAIN:
+                wallSpot.add((r,c))
+            elif tile == PLAIN: #not sure if i shoudl add it to initial or not
                 plainCells.add((r,c))
-            if tile == WALL:
-                initialWalls.add((r,c))
                 wallSpot.add((r,c))
-            elif tile == PLAIN:
-                initialWalls.add((r,c))
-                wallSpot.add((r,c))
+   
 
     return {
         "maxWalls": maxWalls, 
@@ -112,7 +109,7 @@ def tileIsPerimeter(problem, tile):
     return isPerimeter(tile[0], tile[1], problem["rows"], problem["cols"])
 
 def isWalkable(tile, position, wallSet):
-    if position in wallSet or tile == WALL:
+    if position in wallSet: #removed or tile == WALL
         return False
     if tile == WATER:
         return False
@@ -182,11 +179,10 @@ def reachableTiles(problem, wallSet):
                 queue.append(pairedPortal)
 
     return visited
-
 def enclosedHorse(problem, wallSet) -> bool:
     reachable = reachableTiles(problem, wallSet)
     for tile in reachable:
-        if not tileIsPerimeter(problem, tile):
+        if tileIsPerimeter(problem, tile): #this is backwards i think (should be if tileisPerimeter)
             return False
     return True
 
@@ -208,6 +204,8 @@ def score(problem, wallSet):
     total = 0
     for r, c in reachable:
         tile = problem["grid"][r][c] #char at position (r,c)
+        if tile == WALL:
+            tile = PLAIN
         total += TILE_SCORE[tile]
 
     return total
@@ -216,29 +214,37 @@ wallSet = set() #SA will randomly change it
  
 def changeWalls(problem, wallSet):
     maxTries = 100 #this number was provided by Hiram lol
+    possibleWallConfigs = [] #possible next wall configurations
+
     for _ in range(maxTries):
         newWalls = set(wallSet)
-        moveType = random.choice(["add", "remove"])
+        moveType = random.choice(["add", "remove", "swap"])
         
         if moveType == "add":
             candidates = list(problem["wallSpot"] - newWalls)  #we can place a wall
             if candidates:
                 wallToAdd = random.choice(candidates)
-                if wallToAdd not in newWalls: #no dups
-                    newWalls.add(wallToAdd)
-            ##improve wall placement such that it works better on random base maps.(enclose horse)
-            # Thinking of also placing walls next to wall candidate to imporve chances of connecting to other walls
-            #
+                newWalls.add(wallToAdd)
+
         elif moveType == "remove":
             if newWalls:
                 wallToRemove = random.choice(list(newWalls))
                 newWalls.remove(wallToRemove)
-    return newWalls
+        else:  # swap
+            if not newWalls:
+                continue
+            addCandidates = list(problem["wallSpot"] - newWalls)
+            if addCandidates:
+                wallToRemove = random.choice(list(newWalls))
+                wallToAdd = random.choice(addCandidates)
+                newWalls.remove(wallToRemove)
+                newWalls.add(wallToAdd)
+    return wallSet #return original solution if we dont find a better one
 
-
+#I might need to add another function to buildInitialSolution
 def simulatedAnnealing(problem):
-    currentWalls = set(problem["initialWalls"])
-    currentScore = score(problem, currentWalls)
+    currentWalls = set(problem["initialWalls"]) #created initial sol
+    currentScore = score(problem, currentWalls) 
 
     bestWalls = set(currentWalls)
     bestScore = currentScore
@@ -252,7 +258,7 @@ def simulatedAnnealing(problem):
 
         delta = proposedScore - currentScore
 
-        if delta >= 0 and enclosedHorse(problem, proposedWalls): #better solution
+        if delta >= 0 and enclosedHorse(problem, proposedWalls): #better solution, enclosed sol is the func
             print("PS: ", proposedScore)
             print("CW: ", currentWalls)
             print("PW: ", proposedWalls)
@@ -303,8 +309,10 @@ def writeOutput(outFile,bestScore,outputGrid):
 #sanity check
 def main():
     try:
-        test = read_input("okay.txt")
+        test = read_input("TestInputs/ut1.in")
         reachable = reachableTiles(test, test["initialWalls"])
+        
+        '''
         print("Rows:", test["rows"])
         print("Cols:", test["cols"])
         print("Horse:", test["horsePos"])
@@ -313,12 +321,16 @@ def main():
         print("Portal pairs:", len(test["portalMap"]) // 2)
         print("Reachable tiles:", len(reachable))
         print(reachable)
-
+        '''
+        print("Initial walls:", len(test["initialWalls"]))
+        print("Wall buget:", test["maxWalls"])
+        print("Initial valid?:", validSol(test, test["initialWalls"]))
+        print("Initial score:", score(test, test["initialWalls"]))
         bestWalls, bestScore = simulatedAnnealing(test)
         outputGridRes = outputGrid(test, bestWalls)
         writeOutput("saOkay.txt", bestScore, outputGridRes)
 
-        print("best score:", bestScore)
+        #print("best score:", bestScore)
 
 
     except Exception as e:
