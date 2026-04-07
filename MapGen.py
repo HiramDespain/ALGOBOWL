@@ -1,4 +1,5 @@
 import MapGraph as m
+import MapDisplay as md
 from Verifier import Verifier
 import networkx as nx 
 import random
@@ -69,10 +70,17 @@ for rowNum in range(height):
             prepTable[rowNum].append(random.choice(TYPESNEG))
         elif((rowNum >= 63 and rowNum <= 99) and (colNum >= 0 and colNum <= 11)): ##q12
             prepTable[rowNum].append(random.choice(TYPESNUT))
+        else:
+            prepTable[rowNum].append('.')
         
         ##place neg horse squares over everything
         if(rowNum >=32 and rowNum <= 65) and (colNum >= 32 and colNum <= 65): ##q13
             prepTable[rowNum].append(random.choice(TYPESNEG))
+
+
+        print(prepTable[rowNum][colNum], end="")
+    print(f"\nrow {rowNum + 1}", end ="")
+
 
 Hr = math.floor(height/2)
 Hc = math.floor(width/2)
@@ -97,23 +105,4 @@ outGraphAsBase("okay.txt")
 base = m.MapGraph("okay.txt")
 soln = m.MapGraph("heh.txt", base)
 
-print(Verifier.verify_graph(base, soln))
-
-
-import matplotlib.pyplot as plt
-from matplotlib import colors
-
-mapping = {'#': 0, '.': 1, 'p': 2, 'W': 3, 'a': 4, 'b': 5, 'c': 6, 'H': 7}
-color_list = ['blue', 'green', 'black', 'grey', 'yellow', 'brown', 'red', 'white']
-
-numeric_grid = [[mapping[char] for char in row] for row in prepTable]
-
-cmap = colors.ListedColormap(color_list)
-
-norm = colors.BoundaryNorm(boundaries=range(len(color_list) + 1), ncolors=len(color_list))
-
-plt.imshow(numeric_grid, cmap=cmap, norm=norm)
-
-plt.xticks([]) 
-plt.yticks([])
-plt.show()
+md.displayMap(base._prepTable, base._portalPairs)
