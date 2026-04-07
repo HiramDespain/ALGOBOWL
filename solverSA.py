@@ -5,6 +5,7 @@ import math
 #from Verifier import Verifier
 #from MapGraph import MapGraph
 from collections import deque
+from MapDisplay import * 
 
 HORSE = 'H'
 BEES = 'b'
@@ -188,7 +189,7 @@ def validSol(problem, wallSet):
 
 def score(problem, wallSet):
     if not validSol(problem, wallSet):
-        print(f"validSol false, problem{problem} wallSet{wallSet}")
+        displayMap(problem["portalMap"], "")
         return  (-sys.maxsize - 1) 
     
     reachable = reachableTiles(problem, wallSet)
