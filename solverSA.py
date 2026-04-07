@@ -108,6 +108,7 @@ Run BFS from horse to find every tile the horse can reach,
 if a reachable tile isPerimeter, then the solution is invalid
 aka the horse is no longer enclosed.
 '''
+
 def reachableTiles(problem, wallSet):
     rows = problem["rows"]
     cols = problem["cols"]
@@ -166,13 +167,14 @@ def reachableTiles(problem, wallSet):
                 queue.append(pairedPortal)
 
     return visited
+'''
 def enclosedHorse(problem, wallSet) -> bool:
     reachable = reachableTiles(problem, wallSet)
     for tile in reachable:
-        if tileIsPerimeter(problem, tile): #this is backwards i think (should be if tileisPerimeter)
+        if tileIsPerimeter(problem, tile):
             return False
     return True
-
+'''
 def validSol(problem, wallSet):
     if len(wallSet) > problem["maxWalls"]:
         return False
@@ -180,25 +182,53 @@ def validSol(problem, wallSet):
 
     for r,c in reachable:
         if isPerimeter(r,c, problem["rows"], problem["cols"]):
+            print(f"the cel({r},{c}) is in perimeter {problem["rows"]}, {problem["cols"]}")
             return False
     return True
 
 def score(problem, wallSet):
     if not validSol(problem, wallSet):
-        return  (-sys.maxsize - 1) #most negative value so SA does not pick this
+        print(f"validSol false, problem{problem} wallSet{wallSet}")
+        return  (-sys.maxsize - 1) 
     
     reachable = reachableTiles(problem, wallSet)
+    print (f"this is reachable in score{reachable}")
     total = 0
+
     for r, c in reachable:
+        print(f"this is r {r} and this is c {c} in r,c reachable")
         tile = problem["grid"][r][c] #char at position (r,c)
         if tile == WALL:
-            tile = PLAIN
+            tile = PLAIN 
+            print(f"changing char W to .")
         total += TILE_SCORE[tile]
-
+        count =+ 1 
+        print(f"this is the number of count is r,c rachable{count}")
+        print(f"this is reachable{reachable}")
     return total
 
-wallSet = set() #SA will randomly change it
- 
+#wallSet = set() #SA will randomly change it
+
+def changeWalls(problem, wallSet):
+    newWalls = set(wallSet)
+    moveType = random.choice(["add", "remove"])
+
+    if moveType == "add":
+        candidates = list(problem["wallSpot"] - newWalls)
+        if candidates:
+            newWalls.add(random.choice(candidates))
+            print (f"this is candidates {candidates}")
+
+
+    elif moveType == "remove":
+        if newWalls:
+            newWalls.remove(random.choice(list(newWalls)))
+    print (f"this is new walls{newWalls}")
+    print (f"this is wallset {wallSet}")
+    return newWalls
+
+'''
+absolute garbage below
 def changeWalls(problem, wallSet):
     maxTries = 100 #this number was provided by Hiram lol
     newWalls = set()
@@ -227,9 +257,10 @@ def changeWalls(problem, wallSet):
                 newWalls.add(wallToAdd)
     return newWalls #return a solution
 
+'''
 
 def simulatedAnnealing(problem):
-    currentWalls = set(problem["initialWalls"]) #created initial sol
+    currentWalls = set(problem["initialWalls"]) 
     currentScore = score(problem, currentWalls) 
 
     bestWalls = set(currentWalls)
@@ -244,7 +275,7 @@ def simulatedAnnealing(problem):
 
         delta = proposedScore - currentScore
 
-        if delta >= 0 and enclosedHorse(problem, proposedWalls): #better solution, enclosed sol is the func
+        if delta >= 0: 
             print("PS: ", proposedScore)
             print("CW: ", currentWalls)
             print("PW: ", proposedWalls)
@@ -294,8 +325,10 @@ def writeOutput(outFile,bestScore,outputGrid):
 #sanity check
 def main():
     try:
-        test = read_input("TestInputs/ut1.in")
+        test = read_input("ex")
+        #test = read_input("TestInputs/ut1.in")
         reachable = reachableTiles(test, test["initialWalls"])
+        print (f"{reachable} this is reachable outside")
         
         '''
         print("Rows:", test["rows"])
