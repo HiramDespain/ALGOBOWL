@@ -93,8 +93,8 @@ for _ in range(portalCount):
     portalPairs.append((p1Loc, p2Loc))
 
 
-outGraphAsBase("okay.txt")
+outGraphAsBase("random/okay.txt")
 
-base = m.MapGraph("okay.txt")
+base = m.MapGraph("random/okay.txt")
 
 md.displayMap(base._prepTable, base._portalPairs)

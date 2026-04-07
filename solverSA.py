@@ -326,7 +326,7 @@ def writeOutput(outFile,bestScore,outputGrid):
 #sanity check
 def main():
     try:
-        test = read_input("ex")
+        test = read_input("random/ex")
         #test = read_input("TestInputs/ut1.in")
         reachable = reachableTiles(test, test["initialWalls"])
         print (f"{reachable} this is reachable outside")
@@ -348,7 +348,7 @@ def main():
         print("Initial score:", score(test, test["initialWalls"]))'''
         bestWalls, bestScore = simulatedAnnealing(test)
         outputGridRes = outputGrid(test, bestWalls)
-        writeOutput("saOkay.txt", bestScore, outputGridRes)
+        writeOutput("random/saOkay.txt", bestScore, outputGridRes)
 
         #print("best score:", bestScore)
 

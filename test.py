@@ -14,7 +14,7 @@ from MapDisplay import *
 ##testing solution files
 ##option1 = MapGraph("input1.txt")
 ##option2 = MapGraph("input2.txt")
-option3 = MapGraph("input3.txt")
+option3 = MapGraph("random/input3.txt")
 ##option4 = MapGraph("input4.txt")
 
 ##displayMap(option1._prepTable, empty)
@@ -35,5 +35,3 @@ testgraph = MapGraph("TestInputs/st1.in")
 
 MapGraph("TestInputs/ut1.in")
 '''
-
-
