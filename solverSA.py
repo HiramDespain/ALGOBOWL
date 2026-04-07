@@ -5,14 +5,14 @@ import math
 #from Verifier import Verifier
 #from MapGraph import MapGraph
 from collections import deque
-from MapDisplay import * 
+#from MapDisplay import * 
 
 HORSE = 'H'
 BEES = 'b'
 APPLE = 'a'
 CHERRY = 'c'
 WATER = '#'
-PLAIN = '.' #just to follow Hiram's style lol
+PLAIN = '.'
 WALL = 'W'
 PORTAL = 'p'
 
@@ -70,7 +70,7 @@ def read_input(filename):
             elif tile == WALL:
                 initialWalls.add((r,c))
                 wallSpot.add((r,c))
-            elif tile == PLAIN: #not sure if i shoudl add it to initial or not
+            elif tile == PLAIN: 
                 plainCells.add((r,c))
                 wallSpot.add((r,c))
    
@@ -176,6 +176,7 @@ def enclosedHorse(problem, wallSet) -> bool:
             return False
     return True
 '''
+
 def validSol(problem, wallSet):
     if len(wallSet) > problem["maxWalls"]:
         return False
@@ -183,33 +184,29 @@ def validSol(problem, wallSet):
 
     for r,c in reachable:
         if isPerimeter(r,c, problem["rows"], problem["cols"]):
-            print(f"the cel({r},{c}) is in perimeter {problem["rows"]}, {problem["cols"]}")
             return False
     return True
 
 def score(problem, wallSet):
-    if not validSol(problem, wallSet):
-        displayMap(problem["portalMap"], "")
-        return  (-sys.maxsize - 1) 
-    
     reachable = reachableTiles(problem, wallSet)
-    print (f"this is reachable in score{reachable}")
+
     total = 0
+    for r, c in reachable:
+        tile = problem["grid"][r][c]
+        total += TILE_SCORE.get(tile, 0)
+
+    if len(wallSet) > problem["maxWalls"]:
+        total -= 100000
 
     for r, c in reachable:
-        print(f"this is r {r} and this is c {c} in r,c reachable")
-        tile = problem["grid"][r][c] #char at position (r,c)
-        if tile == WALL:
-            tile = PLAIN 
-            print(f"changing char W to .")
-        total += TILE_SCORE[tile]
-        count =+ 1 
-        print(f"this is the number of count is r,c rachable{count}")
-        print(f"this is reachable{reachable}")
+        if isPerimeter(r, c, problem["rows"], problem["cols"]):
+            total -= 100000
+            break
+
     return total
 
 #wallSet = set() #SA will randomly change it
-
+'''This is working but since it's only making one move at a time, when it removes a wall the solution becomes invalid which SA punishes by -max int, and adding one wall does not really impact the solution, so I'll try a different approach
 def changeWalls(problem, wallSet):
     newWalls = set(wallSet)
     moveType = random.choice(["add", "remove"])
@@ -227,38 +224,20 @@ def changeWalls(problem, wallSet):
     print (f"this is new walls{newWalls}")
     print (f"this is wallset {wallSet}")
     return newWalls
-
 '''
-absolute garbage below
+
+'''THE WHOLE IDEA OF THIS IS TO CHOSE AN EXISTING WALL TO REMOVE, AND CHOOSE ONE AVAILABLE SPOT TO ADD IT'''
+
 def changeWalls(problem, wallSet):
-    maxTries = 100 #this number was provided by Hiram lol
-    newWalls = set()
-    for _ in range(maxTries):
-        newWalls = set(wallSet)
-        moveType = random.choice(["add", "remove", "swap"])
-        
-        if moveType == "add":
-            candidates = list(problem["wallSpot"] - newWalls)  #we can place a wall
-            if candidates:
-                wallToAdd = random.choice(candidates)
-                newWalls.add(wallToAdd)
+    newWalls = set(wallSet)
 
-        elif moveType == "remove":
-            if newWalls:
-                wallToRemove = random.choice(list(newWalls))
-                newWalls.remove(wallToRemove)
-        else:  # swap
-            if not newWalls:
-                continue
-            addCandidates = list(problem["wallSpot"] - newWalls)
-            if addCandidates:
-                wallToRemove = random.choice(list(newWalls))
-                wallToAdd = random.choice(addCandidates)
-                newWalls.remove(wallToRemove)
-                newWalls.add(wallToAdd)
-    return newWalls #return a solution
-
-'''
+    possibleSpots = problem["wallSpot"]
+    if newWalls and (possibleSpots - newWalls):
+        wallToRemove = random.choice(list(newWalls))
+        wallToAdd = random.choice(list(possibleSpots - newWalls))
+        newWalls.remove(wallToRemove)
+        newWalls.add(wallToAdd)
+    return newWalls
 
 def simulatedAnnealing(problem):
     currentWalls = set(problem["initialWalls"]) 
@@ -328,6 +307,7 @@ def main():
     try:
         test = read_input("ex")
         #test = read_input("TestInputs/ut1.in")
+        test = read_input("input1.txt")
         reachable = reachableTiles(test, test["initialWalls"])
         print (f"{reachable} this is reachable outside")
         
