@@ -5,9 +5,9 @@ import math
 #from Verifier import Verifier
 #from MapGraph import MapGraph
 from collections import deque
-from MapDisplay import * 
+#from MapDisplay import * 
 from run_solvers import Soln
-
+from Soln import Soln
 DEBUG = False
 
 HORSE = 'H'
