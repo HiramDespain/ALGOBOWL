@@ -2,8 +2,8 @@ from MapGraph import MapGraph
 from Verifier import Verifier
 
 
-base = MapGraph("AllInputs/input_group1167.txt")
-soln = MapGraph("AllOutputs/output_group1167.txt", base)
+base = MapGraph("AllInputs/input_group1173.txt")
+soln = MapGraph("AllOutputs/output_group1173.txt", base)
 
 #base = MapGraph("AllInputs/input_group1165.txt")
 #soln = MapGraph("AllOutputs/output_group1165.txt", base)
