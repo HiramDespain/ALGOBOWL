@@ -35,5 +35,6 @@ def displayMap(table: list[list[str]], portalPairs) -> None:
 
 
 if __name__ == "__main__":
+
     mg = MapGraph(sys.argv[1])
     displayMap(mg._prepTable, mg._portalPairs)
