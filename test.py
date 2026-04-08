@@ -4,9 +4,9 @@ from Verifier import Verifier
 
 base = MapGraph("AllInputs/input_group1169.txt")
 soln = MapGraph("AllOutputs/output_group1169.txt", base)
-
 base = MapGraph("AllInputs/input_group1168.txt")
 soln = MapGraph("AllOutputs/output_group1168.txt", base)
+
 base = MapGraph("AllInputs/input_group1192.txt")
 soln = MapGraph("AllOutputs/output_group1192.txt", base)
 
