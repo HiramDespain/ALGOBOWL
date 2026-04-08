@@ -120,8 +120,8 @@ def reachableTiles(problem, wallSet):
     while queue:
         currentRow, currentCol = queue.popleft() 
         directions = ["up", "down", "left", "right"]
-        newRow: int = 0
-        newCol: int = 0
+        newRow = 0
+        newCol = 0
         for direction in directions:
             if direction == "up":
                 newRow = currentRow - 1
@@ -160,7 +160,6 @@ def reachableTiles(problem, wallSet):
             if pairedPortal not in visited and pairedPortal not in wallSet:
                 visited.add(pairedPortal)
                 queue.append(pairedPortal)
-
     return visited
 
 
