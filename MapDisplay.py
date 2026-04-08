@@ -36,5 +36,5 @@ def displayMap(table: list[list[str]], portalPairs) -> None:
 
 if __name__ == "__main__":
 
-    mg = MapGraph("Allinputs/input_group" + sys.argv[1] + ".txt")
+    mg = MapGraph("AllInputs/input_group" + sys.argv[1] + ".txt")
     displayMap(mg._prepTable, mg._portalPairs)
