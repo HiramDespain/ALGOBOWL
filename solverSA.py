@@ -270,7 +270,7 @@ def simulatedAnnealing(problem):
     bestWalls = set(currentWalls)
     bestScore = currentScore
 
-    temperature = 1000.0 #we need to be tunning this 
+    temperature = 10000.0 #we need to be tunning this 
     coolingRate = 0.995 #this also can be modified
 
     while temperature > 0.1:

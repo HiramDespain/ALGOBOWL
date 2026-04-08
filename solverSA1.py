@@ -323,6 +323,7 @@ def writeOutput(outFile,bestScore,outputGrid):
             oFile.write(str(bestScore) + "\n")
             for rowNum in outputGrid:
                 oFile.write("".join(rowNum) + "\n")
+
 #sanity check
 def main():
     try:
