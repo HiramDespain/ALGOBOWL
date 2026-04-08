@@ -230,13 +230,26 @@ def changeWalls(problem, wallSet):
 
 def changeWalls(problem, wallSet):
     newWalls = set(wallSet)
-
     possibleSpots = problem["wallSpot"]
-    if newWalls and (possibleSpots - newWalls):
-        wallToRemove = random.choice(list(newWalls))
-        wallToAdd = random.choice(list(possibleSpots - newWalls))
-        newWalls.remove(wallToRemove)
-        newWalls.add(wallToAdd)
+    moveType = random.choice(["move", "move", "move", "add", "remove"])
+
+    if moveType == "move":
+        if newWalls and (possibleSpots - newWalls):
+            wallToRemove = random.choice(list(newWalls))
+            wallToAdd = random.choice(list(possibleSpots - newWalls))
+            newWalls.remove(wallToRemove)
+            newWalls.add(wallToAdd)
+
+    elif moveType == "add":
+        if len(newWalls) < problem["maxWalls"]:
+            candidates = list(possibleSpots - newWalls)
+            if candidates:
+                newWalls.add(random.choice(candidates))
+
+    elif moveType == "remove":
+        if newWalls:
+            newWalls.remove(random.choice(list(newWalls)))
+
     return newWalls
 
 def simulatedAnnealing(problem):
