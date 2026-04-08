@@ -106,7 +106,7 @@ def runOnManyllbetter(shots: int, types: set[str], files: list[str]):
             file = files[next_process]
             process = mulpros.Process(target=runWrapper, args=(shots, types, file, results_dict))
             process_list.append((file, process, time.time()))
-            print(f"Starting process for {file}")
+            print(f"Starting process {next_process} for {file}")
             process.start()
             curr_processes += 1
             next_process += 1
@@ -118,6 +118,7 @@ def runOnManyllbetter(shots: int, types: set[str], files: list[str]):
                 process.join()
                 process_list.remove(pros_info)
                 curr_processes -= 1
+                print(f"{curr_processes} active")
                 final_results[file] = results_dict.get(file)
 
             elif time.time() - pros_time > timeout_per_file:
@@ -153,8 +154,10 @@ def format_run_solver_folder():
         path.mkdir(exist_ok=True)
 
 def handle_output(results):
+    fullSum: int = 0
     for inPath in results:
         if isinstance(results[inPath], Soln):
+            fullSum += results[inPath].score
             outPath:str = makeOutput(inPath)
             results[inPath].outFile
 
@@ -167,8 +170,7 @@ def handle_output(results):
                         print("replacing: " + inPath )
                         print("Old Score: " + str(currScore) + "  New Score: " + str(results[inPath].score))
                         shutil.copyfile(results[inPath].outFile, outPath)
-        
-
+    print("overall score: " + str(fullSum))
 
 def main():
     testTypes: set[str] = set()
@@ -199,7 +201,7 @@ if __name__ == "__main__":
         main()
 
     else:
-        inputFiles= ["AllInputs/input_group1183.txt"]
+        inputFiles= ["AllInputs/input_group1173.txt"]
         testTypes: set[str] = set()
         testTypes.add("SA")
         results = runOnManyllbetter(10000, testTypes, inputFiles)

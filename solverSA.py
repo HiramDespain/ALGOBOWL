@@ -270,8 +270,8 @@ def simulatedAnnealing(problem):
     bestWalls = set(currentWalls)
     bestScore = currentScore
 
-    temperature = 10.0 #we need to be tunning this 
-    coolingRate = 0.995 #this also can be modified
+    temperature = 100.0 #we need to be tunning this 
+    coolingRate = 0.895 #this also can be modified
 
     while temperature > 0.1:
         proposedWalls = changeWalls(problem, currentWalls) #i dont like the name state but i dont know what else to call it
