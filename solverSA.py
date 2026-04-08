@@ -1,11 +1,11 @@
+'''
+SOME MEANINGFUL DESCRIPTIOOOON OF THE OVERALL
+'''
 import sys
 import random
 import math
 
-#from Verifier import Verifier
-#from MapGraph import MapGraph
 from collections import deque
-#from MapDisplay import * 
 
 HORSE = 'H'
 BEES = 'b'
@@ -98,18 +98,12 @@ def tileIsPerimeter(problem, tile):
 
 def isWalkable(tile, position, wallSet):
     if position in wallSet:
-        return False
+        return False #block tile
     if tile == WATER:
         return False
     return True
 
-'''
-BFS - reachability of the horse given some current walls 
-Run BFS from horse to find every tile the horse can reach, 
-if a reachable tile isPerimeter, then the solution is invalid
-aka the horse is no longer enclosed.
-'''
-
+'''Run BFS and finds all tiles you can go given some config of walls'''
 def reachableTiles(problem, wallSet):
     rows = problem["rows"]
     cols = problem["cols"]
@@ -168,19 +162,12 @@ def reachableTiles(problem, wallSet):
                 queue.append(pairedPortal)
 
     return visited
-'''
-def enclosedHorse(problem, wallSet) -> bool:
-    reachable = reachableTiles(problem, wallSet)
-    for tile in reachable:
-        if tileIsPerimeter(problem, tile):
-            return False
-    return True
-'''
+
 
 def validSol(problem, wallSet):
-    if len(wallSet) > problem["maxWalls"]:
+    if len(wallSet) > problem["maxWalls"]: #check wall budget it's not exceeded
         return False
-    reachable = reachableTiles(problem, wallSet)
+    reachable = reachableTiles(problem, wallSet) #where the horse can go given a config of walls
 
     for r,c in reachable:
         if isPerimeter(r,c, problem["rows"], problem["cols"]):
@@ -188,21 +175,17 @@ def validSol(problem, wallSet):
     return True
 
 def score(problem, wallSet):
+    if not validSol(problem, wallSet):
+        return  (-sys.maxsize - 1) 
+    
     reachable = reachableTiles(problem, wallSet)
-
     total = 0
-    for r, c in reachable:
-        tile = problem["grid"][r][c]
-        total += TILE_SCORE.get(tile, 0)
-
-    if len(wallSet) > problem["maxWalls"]:
-        total -= 100000
 
     for r, c in reachable:
-        if isPerimeter(r, c, problem["rows"], problem["cols"]):
-            total -= 100000
-            break
-
+        tile = problem["grid"][r][c] #char at position (r,c)
+        if tile == WALL:
+            tile = PLAIN 
+        total += TILE_SCORE[tile]
     return total
 
 #wallSet = set() #SA will randomly change it
@@ -320,7 +303,7 @@ def main():
     try:
         test = read_input("ex")
         #test = read_input("TestInputs/ut1.in")
-        test = read_input("input1.txt")
+        #test = read_input("input1.txt")
         reachable = reachableTiles(test, test["initialWalls"])
         print (f"{reachable} this is reachable outside")
         
