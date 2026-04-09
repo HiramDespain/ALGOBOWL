@@ -443,8 +443,6 @@ def theMatchMaker(problem, parentA, parentB):
 
     return childWalls
 
-#picks the best solutions  // crossover, the heuristic go here, so we can decide the crossover, to biased the parent (basically break the parent) (have crossover point after)
-#basically break a solution and have a half fitness (the community is helping with the crossover,) 
 def theSelector(problem, parents, children, populationSize): 
     candidates = []
 
