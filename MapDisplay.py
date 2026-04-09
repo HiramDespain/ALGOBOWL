@@ -37,4 +37,5 @@ def displayMap(table: list[list[str]], portalPairs) -> None:
 if __name__ == "__main__":
 
     mg = MapGraph("AllInputs/input_group" + sys.argv[1] + ".txt")
-    displayMap(mg._prepTable, mg._portalPairs)
+    soln = MapGraph("AllOutputs/output_group" + sys.argv[1] + ".txt", mg)
+    displayMap(soln._prepTable, mg._portalPairs)
