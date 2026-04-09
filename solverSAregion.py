@@ -24,6 +24,7 @@ TILE_SCORE = {
     BEES: -4, 
     CHERRY: 4 
 }
+
 #good
 def read_input(filename):
     with open(filename, 'r') as inputFile:
@@ -196,7 +197,7 @@ def editableCells(problem,region):
 def changeWalls(problem, wallSet, region, lockedWalls):
     newWalls = set(wallSet)
     editable = editableCells(problem, region)
-    addCand = list(editable - newWalls)
+    addCand = list(editable - newWalls) 
     remCand = list((newWalls & editable) - lockedWalls)
 
     possibleMoves = []
@@ -219,25 +220,23 @@ def changeWalls(problem, wallSet, region, lockedWalls):
 
     return newWalls
 
-def buildLockedWalls(problem, region):
-    lockedWalls = set()
-    for wall in problem["initialWalls"]:
-        if not inRegion(wall,region):
-            lockedWalls.add(wall)
-    return lockedWalls
-
-
-
 def inRegion(cell,region):
     manueallyAddedWalls = {
         ():True
-        
+
     }
     if region is None:
         return True
     r,c = cell
     rmin, cmin,rmax,cmax = region
     return rmin <= r <= rmax and cmin <= c <= cmax
+
+def buildLockedWalls(problem, region):
+    lockedWalls = set()
+    for wall in problem["initialWalls"]:
+        if not inRegion(wall,region):
+            lockedWalls.add(wall)
+    return lockedWalls
 
 def simulatedAnnealing(problem, initialWalls, region=None):
     currentWalls = set(initialWalls) 
@@ -314,7 +313,7 @@ def runSolve(infile: str, outfile: str) -> Soln:
 def main():
     try:
         
-        test = read_input("random/1177exp.txt")
+        test = read_input("random/in.txt")
         #test = read_input("TestInputs/ut1.in")
         reachable = reachableTiles(test, test["initialWalls"])
         region = (50, 50, 100, 100)

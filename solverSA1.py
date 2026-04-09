@@ -75,7 +75,6 @@ def read_input(filename):
             elif tile == PLAIN: #not sure if i shoudl add it to initial or not
                 plainCells.add((r,c))
                 wallSpot.add((r,c))
-   
 
     return {
         "maxWalls": maxWalls, 
@@ -327,7 +326,7 @@ def writeOutput(outFile,bestScore,outputGrid):
 #sanity check
 def main():
     try:
-        test = read_input("random/ex")
+        test = read_input("random/ut1.in")
         #test = read_input("TestInputs/ut1.in")
         reachable = reachableTiles(test, test["initialWalls"])
         if DEBUG: print(f"{reachable} this is reachable outside")
