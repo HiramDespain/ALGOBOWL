@@ -1,10 +1,13 @@
 from MapGraph import MapGraph
 from Verifier import Verifier
+from networkx import *
 
 
-base = MapGraph("AllInputs/input_group1169.txt")
-soln = MapGraph("AllOutputs/output_group1169.txt", base)
+base = MapGraph("AllInputs/input_group1203.txt")
+soln = MapGraph("AllOutputs/output_group1203.txt", base)
 
+
+base.calc_community_edges()
 #base = MapGraph("AllInputs/input_group1192.txt")
 #soln = MapGraph("AllOutputs/output_group1192.txt", base)
 

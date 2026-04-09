@@ -3,6 +3,8 @@ from typing import Self, Optional
 #import networkx
 import sys
 
+import networkx
+
 '''
 NOTE:
     - "horse" will always be the psuedo start node 
@@ -44,6 +46,7 @@ class MapGraph:
         self._maxWalls: int
         self._usedWalls: int = 0 #used to verify they don't have too many walls
         self._prepTable: list[list[str]]
+        self._betweenTable: list[list[int]]
         self._graph: MultiGraph = MultiGraph()
         self._portalPairs: list[tuple[tuple[int, int], tuple[int, int]]] = []
         self._score: int
@@ -60,6 +63,7 @@ class MapGraph:
                 self._height = base._height
                 self._score = int(file.readline().strip())
             self._prepTable = [["" for _ in range(self._width)] for _ in range(self._height)]
+            self._betweenTable = [[0 for _ in range(self._width)] for _ in range(self._height)]
             
             #read from file into the prep table, yay!!
             for rowNum in range(self._height):
@@ -70,8 +74,8 @@ class MapGraph:
                     if tileType in self._key: #check if the tiletype is a tiletype
                         if tileType == WALL:
                             self._usedWalls += 1
-                        if tileType == PORTAL:
-                            print(rowNum, columnNum)
+                        #if tileType == PORTAL:
+                        #print(rowNum, columnNum)
 
                         self._prepTable[rowNum][columnNum] = tileType
 
@@ -174,7 +178,31 @@ class MapGraph:
                     oFile.write(str(portal1[0]) + " " + str(portal1[1]) + " " + str(portal2[0]) + " " + str(portal2[1]) + "\n")
 
 
+    def calc_betweenness(self) -> None:
+        btwnInfo = betweenness_centrality(self._graph)
+        big: float = 0
+        for node in btwnInfo.keys():
+            if isinstance(node, tuple):
+                self._betweenTable[node[0]][node[1]] = btwnInfo[node]
+                if btwnInfo[node] > big:
+                    big = btwnInfo[node]
 
-
-
+    def calc_community_edges(self) -> None:
+        checkedComs = []
+        g: MultiDiGraph = MultiDiGraph()
+        for n in self._graph.nodes(data=True):
+            if isinstance(n[0], dict):
+                weight:int  = 10000 if n[1].get("type") != PLAIN else 0
+                g.add_edge((n[0], n[1], "in"),(n[0], n[1], "out"), ) #WEIGHT
+        for edge in self._graph.edges():
+            g.add_edge
+        remainingComs = community.louvain_communities(self._graph)
+        coms = remainingComs
+        for com in coms:
+            checkedComs.append(com)
+            remainingComs.remove(com)
+            #for compCom in remainingComs:
+            # self.community_edges.append(edge_boundary(self._graph, compCom, com))
+        
+                
 
