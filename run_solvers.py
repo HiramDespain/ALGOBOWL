@@ -220,23 +220,31 @@ def main():
 
     solved_names = {
         #Good soln
-        "input_group1188.txt",
-        "input_group1199.txt",
         "input_group1161.txt",
         "input_group1162.txt",
         "input_group1163.txt",
         "input_group1164.txt",
+        "input_group1166.txt",
+        "input_group1168.txt",
         "input_group1169.txt",
         "input_group1171.txt",
         "input_group1174.txt",
         "input_group1175.txt",
         "input_group1178.txt",
+        "input_group1184.txt",
+        "input_group1188.txt",
         "input_group1189.txt",
         "input_group1192.txt",
         "input_group1193.txt", 
         "input_group1194.txt",
+        "input_group1195.txt",
+        "input_group1196.txt",
         "input_group1197.txt",
+        "input_group1198.txt",
+        "input_group1199.txt",
         "input_group1202.txt",
+        "input_group1203.txt",
+        "input_group1208.txt",
 
         #Slow
         "input_group1204.txt",

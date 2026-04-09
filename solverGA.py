@@ -28,14 +28,35 @@ def read_input(filename):
     with open(filename, 'r') as inputFile:
 
         maxWalls = int(inputFile.readline().strip())
-        rows, cols = map(int, inputFile.readline().split())
+        preCheck = inputFile.tell()
+        try:
+            rows, cols = map(int, inputFile.readline().split())
+        except:
+            inputFile.seek(preCheck)
+
         grid = []
-        for _ in range(rows):
-            line = inputFile.readline().strip()
+        rows = 0
+        cols = 0
+        preCheck = inputFile.tell()
+        prevLineLen = 0
+        while line := inputFile.readline().strip():
+            if len(line) < prevLineLen:
+                inputFile.seek(preCheck)
+                break
+            else:
+                prevLineLen = len(line)
+            rows += 1
             row = list(line)
             grid.append(row)
-
-        portalPairCount = int(inputFile.readline().strip())
+            cols = len(row)
+            preCheck = inputFile.tell()
+        #print(rows, cols)
+        try:
+            portalPairCount = int(inputFile.readline().strip())
+            #print("portal count", portalPairCount)
+        except:
+            portalPairCount = 0
+            #print("no portals")
         portalMap = {}
         usedPortals = set()
         
@@ -320,8 +341,9 @@ def repairWalls(problem, wallSet):
     return repairedWalls
 
 #initial population
-def ansatzes(problem, startingWalls, populationSize):
-    population = []
+def ansatzes(problem, startingWalls, populationSize, startingPop = []):
+    #print("in A")
+    population = startingPop
     population.append(set(startingWalls))
 
     while len(population) < populationSize:
@@ -337,14 +359,43 @@ def ansatzes(problem, startingWalls, populationSize):
 
     return population
 
+def getBestWallSet():
+    return
+
+def AdjTiles(problem, tile, oct=False):
+    adjTiles = set()
+    try: #this just kinda throws all of them together, it would be better to try and except them in batches or smth idk
+        adjTiles.add(((tile[0], tile[1] + 1), problem["grid"][tile[0]][tile[1] + 1]))
+        adjTiles.add(((tile[0], tile[1] - 1), problem["grid"][tile[0]][tile[1] - 1]))
+        adjTiles.add(((tile[0] + 1, tile[1]), problem["grid"][tile[0] + 1][tile[1]]))
+        adjTiles.add(((tile[0] - 1, tile[1]), problem["grid"][tile[0] - 1][tile[1]]))
+        if oct:
+            adjTiles.add(((tile[0] + 1, tile[1] + 1), problem["grid"][tile[0] + 1][tile[1] + 1]))
+            adjTiles.add(((tile[0] - 1, tile[1] - 1), problem["grid"][tile[0] - 1][tile[1] - 1]))
+            adjTiles.add(((tile[0] + 1, tile[1] - 1), problem["grid"][tile[0] + 1][tile[1] - 1]))
+            adjTiles.add(((tile[0] - 1, tile[1] + 1), problem["grid"][tile[0] - 1][tile[1] + 1]))
+    except:
+        ""
+    return adjTiles
+
+def remGood(problem, remCand):
+    sWalls: int = 0
+    adjList = AdjTiles(problem, remCand, True)
+    for adj in adjList:
+        if adj[1] == WALL or adj[1] == WATER:
+            sWalls += 1
+    return sWalls
+
 #mutation
 def thePolonium(problem, wallSet):
+    #print("p", end="")
     newWalls = set(wallSet)
     editable = editableCells(problem)
 
     addCand = list(editable - newWalls)
     remCand = list(newWalls & editable)
-
+    remCandPr = [(1/(remGood(problem, rem) + .1)) for rem in remCand]
+    remCandPr = [1 for rem in remCand]
     possibleMoves = []
 
     if addCand and len(newWalls) < problem["maxWalls"]:
@@ -362,10 +413,10 @@ def thePolonium(problem, wallSet):
         wallToAdd = random.choice(addCand)
         newWalls.add(wallToAdd)
     elif moveType == "remove":
-        wallToRemove = random.choice(remCand)
+        wallToRemove = random.choices(remCand, weights=remCandPr, k=1)[0]
         newWalls.remove(wallToRemove)
     elif moveType == "move":
-        wallToRemove = random.choice(remCand)
+        wallToRemove = random.choices(remCand, weights=remCandPr, k=1)[0]
         newWalls.remove(wallToRemove)
         addCand = list(editable - newWalls)
         if addCand:
@@ -425,13 +476,13 @@ def theSelector(problem, parents, children, populationSize):
     return nextParents
 
 
-def geneticAlgorithm(problem, initialWalls):
+def geneticAlgorithm(problem, initialWalls, startingPop = []):
     populationSize = 8
     childrenPerGeneration = 64
     generations = 200
     mutationChance = 0.80
 
-    parents = ansatzes(problem, initialWalls, populationSize)
+    parents = ansatzes(problem, initialWalls, populationSize, startingPop)
 
     bestWalls = set(initialWalls)
     bestScore = isWorthiness(problem, bestWalls)
@@ -498,7 +549,8 @@ def writeOutput(outFile, bestScore, outputGrid):
 
 def runSolve(infile: str, outfile: str) -> Soln:
     inMap = read_input(infile)
-    bestWalls, bestScore = geneticAlgorithm(inMap, set(inMap["initialWalls"]))
+    bestMap = read_input(outfile)
+    bestWalls, bestScore = geneticAlgorithm(inMap, set(inMap["initialWalls"]), list(bestMap["initialWalls"]))
     outputGridRes = outputGrid(inMap, bestWalls)
     writeOutput(outfile, bestScore, outputGridRes)
     return Soln(outfile, bestScore)
@@ -507,7 +559,7 @@ def runSolve(infile: str, outfile: str) -> Soln:
 def main():
     try:
         #test = read_input("random/in.txt")
-        test = read_input("TestInputs/ut1.in")
+        test = read_input("AllInputs/input_group1191.txt")
 
         startingWalls = set(test["initialWalls"])
 

@@ -2,8 +2,9 @@ from pathlib import Path
 import shutil as sh
 from MapGraph import MapGraph 
 from Verifier import Verifier
+import sys
 
-def findBest():
+def findBest(num):
     p = Path("run_solver_folder/")
     groups = p.iterdir()
     for group in groups:
@@ -50,4 +51,7 @@ def findBest():
 
 
 if __name__ == "__main__":
-    findBest()
+    if len(sys.argv) > 1:
+        findBest(sys.argv[1])
+    else:
+        findBest()

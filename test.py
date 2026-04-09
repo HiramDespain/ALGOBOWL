@@ -3,8 +3,8 @@ from Verifier import Verifier
 from networkx import *
 
 
-base = MapGraph("AllInputs/input_group1184.txt")
-soln = MapGraph("AllOutputs/output_group1184.txt", base)
+base = MapGraph("AllInputs/input_group1179.txt")
+soln = MapGraph("AllOutputs/output_group1179.txt", base)
 
 
 #base = MapGraph("AllInputs/input_group1192.txt")
