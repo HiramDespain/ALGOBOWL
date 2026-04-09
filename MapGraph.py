@@ -4,6 +4,7 @@ from typing import Self, Optional
 import sys
 
 import networkx
+from numpy import intersect1d
 
 '''
 NOTE:
@@ -187,15 +188,24 @@ class MapGraph:
                 if btwnInfo[node] > big:
                     big = btwnInfo[node]
 
-    def calc_community_edges(self) -> None:
-        checkedComs = []
-        g: MultiDiGraph = MultiDiGraph()
-        for n in self._graph.nodes(data=True):
-            if isinstance(n[0], dict):
-                weight:int  = 10000 if n[1].get("type") != PLAIN else 0
-                g.add_edge((n[0], n[1], "in"),(n[0], n[1], "out"), ) #WEIGHT
-        for edge in self._graph.edges():
-            g.add_edge
+
+
+def calc_community_edges(self) -> None:
+    checkedComs = []
+    g = MultiDiGraph()
+
+    for node_id, attrs in self._graph.nodes(data=True):
+        if not isinstance(node_id, str):
+            # Calculate weight based on attributes
+            weight = 1000000 if attrs.get("type") != PLAIN else 0
+            # Define nodes as (ID, direction)
+            g.add_edge((node_id, "in"), (node_id, "out"), weight=weight)
+
+    for u, v in self._graph.edges():
+        # Connect out-node of source to in-node of target
+        g.add_edge((u, "out"), (v, "in"), weight=0)
+        g.add_edge((v, "out"), (u, "in"), weight=0)
+
         remainingComs = community.louvain_communities(self._graph)
         coms = remainingComs
         for com in coms:
