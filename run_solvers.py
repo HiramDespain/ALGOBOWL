@@ -17,11 +17,20 @@ intermediateLoc: str = "run_solver_folder"
 
 '''NON-PARALLELIZED FUNCTIONS'''
 def makeTempOut(infile: str, i: int = 0) -> str:
-    groupInfo = str(infile).removeprefix("AllInputs/input_").removesuffix(".txt") 
-    return "run_solver_folder/" + groupInfo + '/' + "output_" + groupInfo + "-" + str(i) + ".txt"
- 
-def makeOutput(infile: str):
-    return infile.replace("AllInputs/input", "AllOutputs/output")
+    # Use Path object to handle the string manipulation
+    p = Path(infile)
+    # .stem gets the filename without extension (e.g., 'input_group1162')
+    groupInfo = p.stem.replace("input_", "") 
+    
+    # Path construction: run_solver_folder/group1162/output_group1162-0.txt
+    out_path = Path("run_solver_folder") / groupInfo / f"output_{groupInfo}-{i}.txt"
+    return str(out_path)
+
+def makeOutput(infile: str) -> str:
+    p = Path(infile)
+    # Swaps the directory and changes the prefix
+    out_name = p.name.replace("input", "output")
+    return str(Path("AllOutputs") / out_name)
 
 
 def runTest(infile: str, type: str, fNum: int) -> Soln:
@@ -140,18 +149,22 @@ def runWrapper(shots, types, f, results_dict):
 '''MAIN AND THINGS'''
 def cleanup_memory():
     gc.collect()
-    try:
-        # This is the 'magic' for Fedora/Linux
-        ctypes.CDLL('libc.so.6').malloc_trim(0)
-    except Exception:
-        pass
+    # Only run malloc_trim if we are on a Linux system
+    if sys.platform.startswith('linux'):
+        try:
+            ctypes.CDLL('libc.so.6').malloc_trim(0)
+        except Exception:
+            pass
 
 def format_run_solver_folder():
     inputDir = Path("AllInputs")
-    for file in inputDir.glob("*.txt"):
-        name = "run_solver_folder/" + str(file).removeprefix("AllInputs/input_").removesuffix(".txt") + '/'
-        path = Path(name)
-        path.mkdir(exist_ok=True)
+    base_run_dir = Path("run_solver_folder")
+    
+    for file_path in inputDir.glob("*.txt"):
+        # Get 'group1162' from 'input_group1162.txt'
+        folder_name = file_path.stem.replace("input_", "")
+        target_dir = base_run_dir / folder_name
+        target_dir.mkdir(parents=True, exist_ok=True)
 
 def handle_output(results):
     fullSum: int = 0
