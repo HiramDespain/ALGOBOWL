@@ -235,7 +235,7 @@ def main():
 
 if __name__ == "__main__":
     if len(sys.argv) == 1:
-        format_run_solver_folder()
+        main()
 
     else:
         inputFiles= ["AllInputs/input_group1173.txt"]
