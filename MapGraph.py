@@ -190,29 +190,53 @@ class MapGraph:
 
 
 
-def calc_community_edges(self) -> None:
-    checkedComs = []
-    g = MultiDiGraph()
 
-    for node_id, attrs in self._graph.nodes(data=True):
-        if not isinstance(node_id, str):
-            # Calculate weight based on attributes
-            weight = 1000000 if attrs.get("type") != PLAIN else 0
-            # Define nodes as (ID, direction)
-            g.add_edge((node_id, "in"), (node_id, "out"), weight=weight)
-
-    for u, v in self._graph.edges():
-        # Connect out-node of source to in-node of target
-        g.add_edge((u, "out"), (v, "in"), weight=0)
-        g.add_edge((v, "out"), (u, "in"), weight=0)
-
-        remainingComs = community.louvain_communities(self._graph)
+    def calc_community_edges(self) -> None:
+        g = MultiDiGraph()
+        high_weight = 10
+        low_weight = 1
+        for node_id, attrs in self._graph.nodes(data=True):
+            if not isinstance(node_id, str):
+                # Calculate weight based on attributes
+                print(attrs)
+                weight = high_weight if attrs.get("type") != PLAIN else low_weight
+                # Define nodes as (ID, direction)
+                print(weight)
+                g.add_edge((node_id, "in"), (node_id, "out"), weight=weight)
+                print(self._prepTable[node_id[0]][node_id[1]])
+        for edge in g.edges(data=True):
+            print(edge)
+        for u, v in self._graph.edges():
+            # Connect out-node of source to in-node of targeti
+            g.add_edge((u, "out"), (v, "in"), weight=high_weight)
+            g.add_edge((v, "out"), (u, "in"), weight=high_weight)
+        for edge in g.edges(data=True):
+            print(edge)
+        
+        checkedComs = []
+        btwEdges = []
+        remainingComs = community.louvain_communities(g, resolution=.25)
         coms = remainingComs
-        for com in coms:
+        for com in coms[:]:
             checkedComs.append(com)
             remainingComs.remove(com)
-            #for compCom in remainingComs:
-            # self.community_edges.append(edge_boundary(self._graph, compCom, com))
-        
+            for compCom in remainingComs:
+                # Find edges in BOTH directions
+                edges = list(edge_boundary(g, com, compCom)) + \
+                        list(edge_boundary(g, compCom, com))
                 
+                for u, v in edges:
+                    # MultiDiGraph requires iterating through the keys
+                    data_dict = g.get_edge_data(u, v)
+                    for key in data_dict:
+                        if data_dict[key].get("weight") == low_weight:
+                            # Use a set to avoid adding (u,v) and (v,u) if bidirectional
+                            if (u, v) not in btwEdges:
+                                btwEdges.append((u, v))
+        print("btw Edges")
+        for edge in btwEdges:
+            print(edge)
+        print(len(btwEdges))
+            
+                    
 
