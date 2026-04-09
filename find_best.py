@@ -23,7 +23,6 @@ def findBest():
                         print(f"Invalid score in file {file}: {score_line}")
 
             if best_file:
-                print(f"Best file for {group.name}: {best_file} with score {best_score}")
                 
                 save_path = Path("AllOutputs") / f"output_{group.name}.txt"
                 saved_score = float('-inf')
@@ -42,6 +41,8 @@ def findBest():
                             print("Verification failed for the new best solution. Not updating.")
                             continue
                         sh.copy(best_file, save_path)
+                else:
+                    print(f"Best file for {group.name}: {f"OutInputs/output_{group.name}.txt"} with score {saved_score}")
             else:
                 print(f"No valid scores found for {group.name}")
 
