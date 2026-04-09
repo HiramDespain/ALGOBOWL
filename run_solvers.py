@@ -185,7 +185,7 @@ def handle_output(results):
                         shutil.copyfile(results[inPath].outFile, outPath)
     print("overall score: " + str(fullSum))
 
-def main():
+def main3():
     testTypes: set[str] = set()
     testTypes.add("SA")
     #runTestSuite(1000, testTypes, "AllInputs/input_group1162.txt")
@@ -207,7 +207,31 @@ def main():
 
     handle_output(results)
 
+def main():
+    testTypes = {"SA"}
+    inputDir = Path("AllInputs")
+    
+    all_files = list(inputDir.glob("*.txt"))
 
+    solved_names = {
+        #Good soln
+        "input_group1193.txt", 
+        "input_group1188.txt",
+
+        #Slow
+        "input_group1204.txt",
+        "input_group1183.txt",
+        "input_group1173.txt",
+        "input_group1166.txt"
+    }
+
+    inputFiles = [
+        str(f) for f in all_files 
+        if f.name not in solved_names
+    ]
+
+    results = runOnManyllbetter(1000, testTypes, inputFiles)
+    handle_output(results)
 
 if __name__ == "__main__":
     if len(sys.argv) == 1:
