@@ -1,6 +1,7 @@
 import sys
 import random
 from collections import deque
+from Soln import Soln
 
 DEBUG = False
 
@@ -493,6 +494,15 @@ def writeOutput(outFile, bestScore, outputGrid):
 
         for rowNum in outputGrid:
             oFile.write("".join(rowNum) + "\n")
+
+
+def runSolve(infile: str, outfile: str) -> Soln:
+    inMap = read_input(infile)
+    bestWalls, bestScore = geneticAlgorithm(inMap, set(inMap["initialWalls"]))
+    outputGridRes = outputGrid(inMap, bestWalls)
+    writeOutput(outfile, bestScore, outputGridRes)
+    return Soln(outfile, bestScore)
+
 
 def main():
     try:
