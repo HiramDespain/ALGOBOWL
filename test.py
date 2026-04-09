@@ -7,7 +7,7 @@ base = MapGraph("AllInputs/input_group1163.txt")
 soln = MapGraph("AllOutputs/output_group1163.txt", base)
 
 
-base.calc_community_edges()
+base.calc_betweenness()
 #base = MapGraph("AllInputs/input_group1192.txt")
 #soln = MapGraph("AllOutputs/output_group1192.txt", base)
 

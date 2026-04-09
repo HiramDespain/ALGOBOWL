@@ -203,7 +203,7 @@ def main3():
 
     for file in solvedFiles:
         inputFiles.remove(file)
-    results = runOnManyllbetter(1000, testTypes, inputFiles)
+    results = runOnManyllbetter(100, testTypes, inputFiles)
 
     handle_output(results)
 

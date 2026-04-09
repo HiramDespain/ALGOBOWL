@@ -3,11 +3,12 @@ import random
 import math
 
 #from Verifier import Verifier
-#from MapGraph import MapGraph
+from MapGraph import MapGraph
 from collections import deque
 #from MapDisplay import * 
 from run_solvers import Soln
 from Soln import Soln
+from networkx import *
 DEBUG = False
 
 HORSE = 'H'
@@ -19,6 +20,8 @@ PLAIN = '.' #just to follow Hiram's style lol
 WALL = 'W'
 PORTAL = 'p'
 
+BTWCOUNTER: int = 0
+
 TILE_SCORE = {
     HORSE: 1, 
     PLAIN: 1, 
@@ -29,6 +32,7 @@ TILE_SCORE = {
 }
 
 def read_input(filename):
+    graph = MapGraph(filename)._graph
     with open(filename, 'r') as inputFile:
 
         maxWalls = int(inputFile.readline().strip())
@@ -83,11 +87,14 @@ def read_input(filename):
         "rows": rows,
         "cols": cols,
         "grid": grid,
+        "graph": graph,
         "portalMap": portalMap,
         "horsePos": horsePos,
         "initialWalls": initialWalls,
         "plainCells": plainCells,
-        "wallSpot": wallSpot
+        "wallSpot": wallSpot,
+        "oldcxtns": {},
+        "btwness": []
     }
 
 def inBounds(row,col,rows,cols): # don't let BFS move off the board
@@ -105,6 +112,22 @@ def isWalkable(tile, position, wallSet):
     if tile == WATER:
         return False
     return True
+
+
+def addWallGraph(problem, loc):
+    G = problem["graph"]
+    edges = list(G.edges(loc))
+    problem["oldcxtns"][loc] = edges
+    G.remove_edges_from(edges)
+
+def rmvWallGraph(problem, loc):
+    G = problem["graph"]
+    edges = problem["oldcxtns"].get(loc)
+    if edges:
+        G.add_edges_from(edges)
+        del problem["oldcxtns"][loc]
+
+
 
 '''
 BFS - reachability of the horse given some current walls 
@@ -171,14 +194,7 @@ def reachableTiles(problem, wallSet):
                 queue.append(pairedPortal)
 
     return visited
-'''
-def enclosedHorse(problem, wallSet) -> bool:
-    reachable = reachableTiles(problem, wallSet)
-    for tile in reachable:
-        if tileIsPerimeter(problem, tile):
-            return False
-    return True
-'''
+
 def validSol(problem, wallSet):
     if len(wallSet) > problem["maxWalls"]:
         return False
@@ -186,7 +202,6 @@ def validSol(problem, wallSet):
 
     for r,c in reachable:
         if isPerimeter(r,c, problem["rows"], problem["cols"]):
-            if DEBUG: print(f"the cel({r},{c}) is in perimeter {problem["rows"]}, {problem["cols"]}")
             return False
     return True
 
@@ -196,22 +211,53 @@ def score(problem, wallSet):
         return  (-sys.maxsize - 1) 
     
     reachable = reachableTiles(problem, wallSet)
-    if DEBUG: print(f"this is reachable in score{reachable}")
     total = 0
 
     for r, c in reachable:
-        if DEBUG: print(f"this is r {r} and this is c {c} in r,c reachable")
         tile = problem["grid"][r][c] #char at position (r,c)
         if tile == WALL:
             tile = PLAIN 
-            if DEBUG: print(f"changing char W to .")
         total += TILE_SCORE[tile]
-        count =+ 1 
-        if DEBUG: print(f"this is the number of count is r,c rachable{count}")
-        if DEBUG: print(f"this is reachable{reachable}")
     return total
 
 #wallSet = set() #SA will randomly change it
+
+def flatten(toFlatten: list[list[float]]):
+    rows = len(toFlatten)
+    cols = len(toFlatten[0])
+    coordList = [(r, c) for r in range(rows) for c in range(cols)]
+    flat_weights = [toFlatten[r][c] for r, c in coordList]
+    return [coordList, flat_weights]
+
+def calc_betweenness(problem):
+    for wall in problem["initialWalls"]:
+        rmvWallGraph(problem, wall)
+        
+    btwnInfo = betweenness_centrality(problem["graph"])
+    
+    problem["btwn_map"] = {k: v for k, v in btwnInfo.items() if isinstance(k, tuple)}
+    
+    for wall in problem["initialWalls"]:
+        addWallGraph(problem, wall)
+
+def combineHeuristics(weight_lists, locs):
+    len(weight_lists)
+
+def calc_fast_heuristic(problem, candidates):
+    horse_dist = single_source_shortest_path_length(problem["graph"], problem["horsePos"])
+    static_map = problem.get("btwn_map", {})
+    
+    weights = []
+    for c in candidates:
+        dist = horse_dist.get(c, 999)
+        proximity_weight = 1.0 / (dist + 1)
+        
+        static_weight = static_map.get(c, 0.0)
+        
+        combined = (proximity_weight * static_weight) + 1e-6
+        weights.append(combined)
+        
+    return candidates, weights
 
 def changeWalls(problem, wallSet):
     newWalls = set(wallSet)
@@ -220,50 +266,26 @@ def changeWalls(problem, wallSet):
     if moveType == "add":
         candidates = list(problem["wallSpot"] - newWalls)
         if candidates:
-            newWalls.add(random.choice(candidates))
-            if DEBUG: print(f"this is candidates {candidates}")
 
+            locs, weights = calc_fast_heuristic(problem, candidates) 
+
+            if sum(weights) <= 0:
+                toAdd = random.choice(candidates)
+            else:
+                toAdd = random.choices(locs, weights=weights, k=1)[0]
+            addWallGraph(problem, toAdd)
+            newWalls.add(toAdd)
 
     elif moveType == "remove":
         if newWalls:
-            newWalls.remove(random.choice(list(newWalls)))
-    if DEBUG: print(f"this is new walls{newWalls}")
-    if DEBUG: print(f"this is wallset {wallSet}")
+            toRmv = random.choice(list(newWalls))
+            rmvWallGraph(problem, toRmv)
+            newWalls.remove(toRmv)   
     return newWalls
 
-'''
-absolute garbage below
-def changeWalls(problem, wallSet):
-    maxTries = 100 #this number was provided by Hiram lol
-    newWalls = set()
-    for _ in range(maxTries):
-        newWalls = set(wallSet)
-        moveType = random.choice(["add", "remove", "swap"])
-        
-        if moveType == "add":
-            candidates = list(problem["wallSpot"] - newWalls)  #we can place a wall
-            if candidates:
-                wallToAdd = random.choice(candidates)
-                newWalls.add(wallToAdd)
-
-        elif moveType == "remove":
-            if newWalls:
-                wallToRemove = random.choice(list(newWalls))
-                newWalls.remove(wallToRemove)
-        else:  # swap
-            if not newWalls:
-                continue
-            addCandidates = list(problem["wallSpot"] - newWalls)
-            if addCandidates:
-                wallToRemove = random.choice(list(newWalls))
-                wallToAdd = random.choice(addCandidates)
-                newWalls.remove(wallToRemove)
-                newWalls.add(wallToAdd)
-    return newWalls #return a solution
-
-'''
-
 def simulatedAnnealing(problem):
+    calc_betweenness(problem)
+
     currentWalls = set(problem["initialWalls"]) 
     currentScore = score(problem, currentWalls) 
 
@@ -280,9 +302,6 @@ def simulatedAnnealing(problem):
         delta = proposedScore - currentScore
 
         if delta >= 0: 
-            if DEBUG: print("PS: ", proposedScore)
-            if DEBUG: print("CW: ", currentWalls)
-            if DEBUG: print("PW: ", proposedWalls)
             currentWalls = proposedWalls
             currentScore = proposedScore
         else:
@@ -325,6 +344,7 @@ def writeOutput(outFile,bestScore,outputGrid):
             for rowNum in outputGrid:
                 oFile.write("".join(rowNum) + "\n")
 
+
 def runSolve(infile: str, outfile: str) -> Soln:
     inMap = read_input(infile)
     bestWalls, bestScore = simulatedAnnealing(inMap)
@@ -340,27 +360,11 @@ def main():
         #test = read_input("TestInputs/ut1.in")
         reachable = reachableTiles(test, test["initialWalls"])
         if DEBUG: print(f"{reachable} this is reachable outside")
-        
-        '''
-        if DEBUG: print("Rows:", test["rows"])
-        if DEBUG: print("Cols:", test["cols"])
-        if DEBUG: print("Horse:", test["horsePos"])
-        if DEBUG: print("Initial walls:", len(test["initialWalls"]))
-        if DEBUG: print("Wall buget:", test["maxWalls"])
-        if DEBUG: print("Portal pairs:", len(test["portalMap"]) // 2)
-        if DEBUG: print("Reachable tiles:", len(reachable))
-        if DEBUG: print(reachable)
-        '''
-        '''
-        if DEBUG: print("Initial walls:", len(test["initialWalls"]))
-        if DEBUG: print("Wall buget:", test["maxWalls"])
-        if DEBUG: print("Initial valid?:", validSol(test, test["initialWalls"]))
-        if DEBUG: print("Initial score:", score(test, test["initialWalls"]))'''
+
         bestWalls, bestScore = simulatedAnnealing(test)
         outputGridRes = outputGrid(test, bestWalls)
         writeOutput("random/saOkay.txt", bestScore, outputGridRes)
 
-        #if DEBUG: print("best score:", bestScore)
 
 
     except Exception as e:

@@ -2,6 +2,7 @@ from networkx import *
 from typing import Self, Optional
 #import networkx
 import sys
+import math
 
 import networkx
 from numpy import intersect1d
@@ -47,10 +48,12 @@ class MapGraph:
         self._maxWalls: int
         self._usedWalls: int = 0 #used to verify they don't have too many walls
         self._prepTable: list[list[str]]
-        self._betweenTable: list[list[int]]
+        self._betweenPr: list[float]
+        self._coordList: list[tuple[int, int]]
         self._graph: MultiGraph = MultiGraph()
         self._portalPairs: list[tuple[tuple[int, int], tuple[int, int]]] = []
         self._score: int
+        self._wallLocs: set[tuple[int, int]] = set()
 
         with open(inFile, 'r') as file:
 
@@ -64,7 +67,6 @@ class MapGraph:
                 self._height = base._height
                 self._score = int(file.readline().strip())
             self._prepTable = [["" for _ in range(self._width)] for _ in range(self._height)]
-            self._betweenTable = [[0 for _ in range(self._width)] for _ in range(self._height)]
             
             #read from file into the prep table, yay!!
             for rowNum in range(self._height):
@@ -75,6 +77,7 @@ class MapGraph:
                     if tileType in self._key: #check if the tiletype is a tiletype
                         if tileType == WALL:
                             self._usedWalls += 1
+                            self._wallLocs.add((rowNum, columnNum))
                         #if tileType == PORTAL:
                         #print(rowNum, columnNum)
 
@@ -102,6 +105,8 @@ class MapGraph:
                 for colNum in range(self._width):
                     tileType = self._prepTable[rowNum][colNum] 
                     tileLoc = (rowNum, colNum)
+                    if tileType == WALL:
+                        self._graph.add_node(tileLoc, type=tileType)
                     if tileType != WALL and tileType != WATER: #those of not these types can't have connections 
                         self._graph.add_node(tileLoc, type=tileType)
 
@@ -178,18 +183,28 @@ class MapGraph:
                 for portal1, portal2 in self._portalPairs:
                     oFile.write(str(portal1[0]) + " " + str(portal1[1]) + " " + str(portal2[0]) + " " + str(portal2[1]) + "\n")
 
+    def flatten(self, toFlatten: list[list[float]]) -> list[float]:
+        rows = len(toFlatten)
+        cols = len(toFlatten[0])
+        self._coordList = [(r, c) for r in range(rows) for c in range(cols)]
+        flat_weights = [toFlatten[r][c] for r, c in self._coordList]
+        return flat_weights
 
     def calc_betweenness(self) -> None:
         btwnInfo = betweenness_centrality(self._graph)
         big: float = 0
+        table: list[list[float]] = [[0 for _ in range(self._width)] for _ in range(self._height)]
         for node in btwnInfo.keys():
             if isinstance(node, tuple):
-                self._betweenTable[node[0]][node[1]] = btwnInfo[node]
+                table[node[0]][node[1]] = btwnInfo[node]
                 if btwnInfo[node] > big:
                     big = btwnInfo[node]
+        self._betweenPr = self.flatten(table)
+        print(self._betweenPr)
 
-
-
+        
+    
+#I need to do a thing where I can do a thing  
 
     def calc_community_edges(self) -> None:
         g = MultiDiGraph()
@@ -210,6 +225,9 @@ class MapGraph:
             # Connect out-node of source to in-node of targeti
             g.add_edge((u, "out"), (v, "in"), weight=high_weight)
             g.add_edge((v, "out"), (u, "in"), weight=high_weight)
+        #for wall in self._wallLocs:
+            #if g.has_node()
+
         for edge in g.edges(data=True):
             print(edge)
         
@@ -238,5 +256,7 @@ class MapGraph:
             print(edge)
         print(len(btwEdges))
             
+    
+
                     
 
