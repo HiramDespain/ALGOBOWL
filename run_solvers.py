@@ -228,6 +228,7 @@ def main():
         "input_group1168.txt",
         "input_group1169.txt",
         "input_group1171.txt",
+        "input_group1173.txt",
         "input_group1174.txt",
         "input_group1175.txt",
         "input_group1178.txt",
@@ -245,6 +246,7 @@ def main():
         "input_group1202.txt",
         "input_group1203.txt",
         "input_group1208.txt",
+        ""
 
         #Slow
         "input_group1204.txt",
@@ -260,7 +262,7 @@ def main():
         if f.name not in solved_names
     ]
 
-    results = runOnManyllbetter(10, testTypes, inputFiles)
+    results = runOnManyllbetter(1, testTypes, inputFiles)
     handle_output(results)
 
 if __name__ == "__main__":
