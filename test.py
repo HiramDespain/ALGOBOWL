@@ -7,7 +7,6 @@ base = MapGraph("AllInputs/input_group1173.txt")
 soln = MapGraph("AllOutputs/output_group1173.txt", base)
 
 
-base.calc_betweenness()
 #base = MapGraph("AllInputs/input_group1192.txt")
 #soln = MapGraph("AllOutputs/output_group1192.txt", base)
 
@@ -15,7 +14,7 @@ base.calc_betweenness()
 #soln = MapGraph("AllOutputs/output_group1165.txt", base)
 
 print(Verifier.verify_graph(base, soln))
-print(base._usedWalls)
+print(soln._usedWalls)
 
 ##base = MapGraph("AllInputs/input_group1166.txt")
 ##soln = MapGraph("AllOutputs/output_group1167.txt", base)

@@ -2,6 +2,7 @@ import os
 import gc
 import ctypes
 import solverSA as sas 
+import solverGA as sag
 import multiprocessing as mulpros
 from pathlib import Path
 import shutil 
@@ -36,9 +37,13 @@ def makeOutput(infile: str) -> str:
 def runTest(infile: str, type: str, fNum: int) -> Soln:
     outfile = "random/st1.out"
     outfile = makeTempOut(infile, fNum)
-    solution = sas.runSolve(infile, outfile)
-
-    return solution
+    #solutionSA = sas.runSolve(infile, outfile)
+    solutionGA = sag.runSolve(infile, outfile)
+    #if solutionGA.score > solutionSA.score:
+    #  print("gen")
+    #else:
+    #  print("sa")
+    return solutionGA #if solutionGA.score > solutionSA.score else solutionSA
 
 def runTestSuite(shots: int, types: set[str], infile: str):
     #make Outputspace
@@ -75,7 +80,7 @@ def runOnManyll(shots: int, types: set[str], files: list[str]):
     results_dict = manager.dict()
 
     process_list = []
-    timeout_per_file = 100
+    timeout_per_file = 10000
 
     for file in files:
         process = mulpros.Process(target=runWrapper, args=(shots, types, file, results_dict))
@@ -97,13 +102,13 @@ def runOnManyll(shots: int, types: set[str], files: list[str]):
     return final_results
 
 def runOnManyllbetter(shots: int, types: set[str], files: list[str]):
-    cores_to_use = mulpros.cpu_count() - 3
+    cores_to_use = mulpros.cpu_count() - 1
     
     manager = mulpros.Manager()
     results_dict = manager.dict()
 
     process_list = []
-    timeout_per_file = 600
+    timeout_per_file = 6000
 
     next_process: int = 0 
     curr_processes: int = 0 
@@ -215,15 +220,39 @@ def main():
 
     solved_names = {
         #Good soln
-        "input_group1193.txt", 
+        "input_group1161.txt",
+        "input_group1162.txt",
+        "input_group1163.txt",
+        "input_group1164.txt",
+        "input_group1166.txt",
+        "input_group1168.txt",
+        "input_group1169.txt",
+        "input_group1171.txt",
+        "input_group1174.txt",
+        "input_group1175.txt",
+        "input_group1178.txt",
+        "input_group1184.txt",
         "input_group1188.txt",
+        "input_group1189.txt",
+        "input_group1192.txt",
+        "input_group1193.txt", 
+        "input_group1194.txt",
+        "input_group1195.txt",
+        "input_group1196.txt",
+        "input_group1197.txt",
+        "input_group1198.txt",
+        "input_group1199.txt",
+        "input_group1202.txt",
+        "input_group1203.txt",
+        "input_group1208.txt",
 
         #Slow
         "input_group1204.txt",
         "input_group1183.txt",
         "input_group1173.txt",
         "input_group1166.txt",
-        "input_group1177.txt"
+        "input_group1177.txt", 
+        "input_group0000.txt"
     }
 
     inputFiles = [
@@ -231,7 +260,7 @@ def main():
         if f.name not in solved_names
     ]
 
-    results = runOnManyllbetter(1000, testTypes, inputFiles)
+    results = runOnManyllbetter(10, testTypes, inputFiles)
     handle_output(results)
 
 if __name__ == "__main__":

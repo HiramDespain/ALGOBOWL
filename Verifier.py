@@ -29,6 +29,7 @@ class Verifier:
         print(not bool(badSoln))
         if not bool(badSoln):
             return (Verifier._get_score(soln))
+        return False
 
     '''
     @return True if no issues 
