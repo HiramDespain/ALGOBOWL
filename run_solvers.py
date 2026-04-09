@@ -222,7 +222,8 @@ def main():
         "input_group1204.txt",
         "input_group1183.txt",
         "input_group1173.txt",
-        "input_group1166.txt"
+        "input_group1166.txt",
+        "input_group1177.txt"
     }
 
     inputFiles = [
