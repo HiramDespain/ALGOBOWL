@@ -268,7 +268,7 @@ def findEscapePath(problem, wallSet):
     return None #
 
 #after mutating and crossover we might break a valid enclosure, so this funct it's supposed to fix it 
-def repairWalls(problem, wallSet):
+def repairWalls(problem, wallSet): #heursi
     repairedWalls = set(wallSet)
     editable = editableCells(problem)
 
@@ -391,11 +391,12 @@ def theMatchMaker(problem, parentA, parentB):
 
     return childWalls
 
-#picks the best solutions 
+#picks the best solutions  // crossover, the heuristic go here, so we can decide the crossover, to biased the parent (basically break the parent) (have crossover point after)
+#basically break a solution and have a half fitness (the community is helping with the crossover,) 
 def theSelector(problem, parents, children, populationSize): 
     candidates = []
 
-    for wallSet in parents:
+    for wallSet in parents: 
         #sorry isWorthiness it's such a misleading name, I was feeling silly and did this, but I will refactor
         # isWorthiness is literally the score  
         candidates.append((isWorthiness(problem, wallSet), set(wallSet)))

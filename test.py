@@ -3,8 +3,8 @@ from Verifier import Verifier
 from networkx import *
 
 
-base = MapGraph("AllInputs/input_group1163.txt")
-soln = MapGraph("AllOutputs/output_group1163.txt", base)
+base = MapGraph("AllInputs/input_group1173.txt")
+soln = MapGraph("AllOutputs/output_group1173.txt", base)
 
 
 base.calc_betweenness()
