@@ -101,14 +101,14 @@ def runOnManyll(shots: int, types: set[str], files: list[str]):
 
     return final_results
 
-def runOnManyllbetter(shots: int, types: set[str], files: list[str]):
+def runOnManyllbetter(shots: int, types: set[str], files: list[str], timer = True):
     cores_to_use = mulpros.cpu_count() - 1
     
     manager = mulpros.Manager()
     results_dict = manager.dict()
 
     process_list = []
-    timeout_per_file = 6000
+    timeout_per_file = 300 if timer else 1200
 
     next_process: int = 0 
     curr_processes: int = 0 
@@ -273,8 +273,9 @@ if __name__ == "__main__":
 
     else:
         inputFiles= ["AllInputs/input_group1173.txt"]
+        inputFiles = [sys.argv[1]]
         testTypes: set[str] = set()
         testTypes.add("SA")
-        results = runOnManyllbetter(10000, testTypes, inputFiles)
+        results = runOnManyllbetter(10, testTypes, inputFiles, timer=False)
         handle_output(results)
 
