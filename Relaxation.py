@@ -64,8 +64,8 @@ def relaxSolver(problem, wallSet):
 
 def main():
     try:
-        inputPath = "AllInputs/input_group1172.txt"
-        outputPath = "AllOutputs/output_group1172.txt"
+        inputPath = "AllInputs/input_group1177.txt"
+        outputPath = "AllOutputs/output_group1177.txt"
 
         problem = read_input(inputPath)
         with open(outputPath, "r") as f:
