@@ -326,7 +326,7 @@ def writeOutput(outFile,bestScore,outputGrid):
 #sanity check
 def main():
     try:
-        test = read_input("random/ut1.in")
+        test = read_input("AllInputs/input_group1172.txt")
         #test = read_input("TestInputs/ut1.in")
         reachable = reachableTiles(test, test["initialWalls"])
         if DEBUG: print(f"{reachable} this is reachable outside")
