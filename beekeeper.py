@@ -1,7 +1,7 @@
 import MapGraph as mg
 
-pg = mg.MapGraph("AllInputs/input_group1227.txt")
-g = mg.MapGraph("AllOutputs/output_group1227.txt", pg)
+pg = mg.MapGraph("AllInputs/input_group1205.txt")
+g = mg.MapGraph("AllOutputs/output_group1205.txt", pg)
 
 bees = []
 
@@ -43,7 +43,7 @@ currWalls = g._maxWalls - g._usedWalls
 
 
 for row, col, wall, plain in bees:
-    if currWalls >= plain:# and plain < 4:
+    if currWalls >= plain and plain < 4:
         if g._prepTable[row + 1][col] == mg.PLAIN:
             g._prepTable[row + 1][col] = mg.WALL
             currWalls -= 1
@@ -58,7 +58,7 @@ for row, col, wall, plain in bees:
             currWalls-= 1
     if currWalls == 0:
         break
-
+'''
 for row, col, wall, plain in bees:
     if currWalls >= plain:
         if g._prepTable[row + 1][col] == mg.PLAIN:
@@ -75,7 +75,7 @@ for row, col, wall, plain in bees:
             currWalls-= 1
     if currWalls == 0:
         break
-
+'''
 g.outGraphAsSoln("random/please.txt")
 
            

@@ -26,10 +26,7 @@ class Verifier:
         badSoln += not Verifier._check_exit(soln)
         badSoln += not Verifier._check_info(base, soln)
         badSoln += not Verifier._check_placements(base, soln)
-        print(not bool(badSoln))
-        if not bool(badSoln):
-            return (Verifier._get_score(soln))
-        return False
+        return not bool(badSoln)
 
     '''
     @return True if no issues 

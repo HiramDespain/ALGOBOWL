@@ -2,6 +2,7 @@ from MapGraph import MapGraph
 from Verifier import Verifier
 from networkx import *
 
+base = MapGraph("AllInputs/input_group1205.txt")
 
 base = MapGraph("AllInputs/input_group1185.txt")
 soln = MapGraph("AllOutputs/output_group1185.txt", base)
@@ -18,7 +19,9 @@ soln = MapGraph("AllOutputs/output_group1185.txt", base)
 #soln = MapGraph("better.txt", base)
 
 #base = MapGraph("AllInputs/input_group1165.txt")
-#soln = MapGraph("AllOutputs/output_group1165.txt", base)
+soln = MapGraph("AllOutputs/output_group1205.txt", base)
+
+soln = MapGraph("random/please.txt", base)
 
 print(Verifier.verify_graph(base, soln))
 print(soln._usedWalls)
