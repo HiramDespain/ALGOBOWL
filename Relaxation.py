@@ -67,6 +67,7 @@ def main():
         inputPath = "AllInputs/input_group1183.txt"
         outputPath = "AllOutputs/output_group1183.txt"
 
+
         problem = read_input(inputPath)
         with open(outputPath, "r") as f:
             currentScore = int(f.readline().strip())
