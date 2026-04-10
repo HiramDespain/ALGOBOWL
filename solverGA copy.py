@@ -558,7 +558,7 @@ def runSolve(infile: str, outfile: str) -> Soln:
 def main():
     try:
         #test = read_input("random/in.txt")
-        test = read_input("AllInputs/input_group1187.txt")
+        test = read_input("AllInputs/input_group1177.txt")
 
         startingWalls = set(test["initialWalls"])
 
