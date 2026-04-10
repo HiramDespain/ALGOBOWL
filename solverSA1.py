@@ -169,14 +169,7 @@ def reachableTiles(problem, wallSet):
                 queue.append(pairedPortal)
 
     return visited
-'''
-def enclosedHorse(problem, wallSet) -> bool:
-    reachable = reachableTiles(problem, wallSet)
-    for tile in reachable:
-        if tileIsPerimeter(problem, tile):
-            return False
-    return True
-'''
+
 def validSol(problem, wallSet):
     if len(wallSet) > problem["maxWalls"]:
         return False
@@ -190,7 +183,6 @@ def validSol(problem, wallSet):
 
 def score(problem, wallSet):
     if not validSol(problem, wallSet):
-        #displayMap(problem["portalMap"], "")
         return  (-sys.maxsize - 1) 
     
     reachable = reachableTiles(problem, wallSet)
@@ -209,7 +201,6 @@ def score(problem, wallSet):
         if DEBUG: print(f"this is reachable{reachable}")
     return total
 
-#wallSet = set() #SA will randomly change it
 
 def changeWalls(problem, wallSet):
     newWalls = set(wallSet)
@@ -229,37 +220,6 @@ def changeWalls(problem, wallSet):
     if DEBUG: print(f"this is wallset {wallSet}")
     return newWalls
 
-'''
-absolute garbage below
-def changeWalls(problem, wallSet):
-    maxTries = 100 #this number was provided by Hiram lol
-    newWalls = set()
-    for _ in range(maxTries):
-        newWalls = set(wallSet)
-        moveType = random.choice(["add", "remove", "swap"])
-        
-        if moveType == "add":
-            candidates = list(problem["wallSpot"] - newWalls)  #we can place a wall
-            if candidates:
-                wallToAdd = random.choice(candidates)
-                newWalls.add(wallToAdd)
-
-        elif moveType == "remove":
-            if newWalls:
-                wallToRemove = random.choice(list(newWalls))
-                newWalls.remove(wallToRemove)
-        else:  # swap
-            if not newWalls:
-                continue
-            addCandidates = list(problem["wallSpot"] - newWalls)
-            if addCandidates:
-                wallToRemove = random.choice(list(newWalls))
-                wallToAdd = random.choice(addCandidates)
-                newWalls.remove(wallToRemove)
-                newWalls.add(wallToAdd)
-    return newWalls #return a solution
-
-'''
 
 def simulatedAnnealing(problem):
     currentWalls = set(problem["initialWalls"]) 
@@ -268,8 +228,8 @@ def simulatedAnnealing(problem):
     bestWalls = set(currentWalls)
     bestScore = currentScore
 
-    temperature = 1000.0 #we need to be tunning this 
-    coolingRate = 0.995 #this also can be modified
+    temperature = 100.0 #we need to be tunning this 
+    coolingRate = 0.9995 #this also can be modified
 
     while temperature > 0.1:
         proposedWalls = changeWalls(problem, currentWalls) #i dont like the name state but i dont know what else to call it
@@ -326,7 +286,7 @@ def writeOutput(outFile,bestScore,outputGrid):
 #sanity check
 def main():
     try:
-        test = read_input("AllInputs/input_group1177.txt")
+        test = read_input("AllInputs/input_group1183.txt")
         #test = read_input("TestInputs/ut1.in")
         reachable = reachableTiles(test, test["initialWalls"])
         if DEBUG: print(f"{reachable} this is reachable outside")

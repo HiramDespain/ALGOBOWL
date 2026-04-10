@@ -64,8 +64,8 @@ def relaxSolver(problem, wallSet):
 
 def main():
     try:
-        inputPath = "AllInputs/input_group1177.txt"
-        outputPath = "AllOutputs/output_group1177.txt"
+        inputPath = "AllInputs/input_group1183.txt"
+        outputPath = "AllOutputs/output_group1183.txt"
 
         problem = read_input(inputPath)
         with open(outputPath, "r") as f:
@@ -96,76 +96,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-'''
-
-
-
-def main():
-    try:
-        inputFolder = "AllInputs"
-        outputFolder = "AllOutputs"
-        relaxFolder = "relaxOutput"
-        timeLimit = 15  # seconds per file
-
-        os.makedirs(relaxFolder, exist_ok=True)
-
-        def timeoutHandler(signum, frame):
-            raise TimeoutError
-
-        signal.signal(signal.SIGALRM, timeoutHandler)
-
-        inputFiles = [f for f in os.listdir(inputFolder) if f.endswith(".txt")]
-        inputFiles.sort()
-
-        for fileName in inputFiles:
-            inputPath = os.path.join(inputFolder, fileName)
-
-            outputName = fileName.replace("input_", "output_")
-            outputPath = os.path.join(outputFolder, outputName)
-
-            if not os.path.exists(outputPath):
-                print("missing:", outputName)
-                continue
-
-            print("running:", fileName)
-
-            try:
-                signal.alarm(timeLimit)
-
-                problem = read_input(inputPath)
-
-                with open(outputPath, "r") as f:
-                    currentScore = int(f.readline().strip())
-                    grid = [list(line.strip()) for line in f]
-
-                currentWalls = set()
-                for r in range(problem["rows"]):
-                    for c in range(problem["cols"]):
-                        if grid[r][c] == 'W':
-                            currentWalls.add((r, c))
-
-                relaxWalls, relaxScore = relaxSolver(problem, currentWalls)
-
-                print("current:", currentScore, "relaxed:", relaxScore)
-
-                if relaxScore > currentScore:
-                    outGrid = outputGrid(problem, relaxWalls)
-                    savePath = os.path.join(relaxFolder, outputName)
-                    writeOutput(savePath, relaxScore, outGrid)
-                    print("IMPROVED → saved:", savePath)
-                else:
-                    print("no improvement")
-
-                signal.alarm(0)
-
-            except TimeoutError:
-                signal.alarm(0)
-                print("timeout → skipped")
-
-            except Exception as e:
-                signal.alarm(0)
-                print("error:", e)
-
-    except Exception as e:
-        print("fatal error:", e)
-        '''
