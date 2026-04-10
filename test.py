@@ -11,7 +11,7 @@ soln = MapGraph("AllOutputs/output_group1185.txt", base)
 #base = MapGraph("AllInputs/input_group1227.txt")
 #soln = MapGraph("AllOutputs/output_group1227.txt", base)
 
-soln = MapGraph("random/please.txt", base)
+#soln = MapGraph("random/please.txt", base)
 
 
 #base = MapGraph("better.txt")
