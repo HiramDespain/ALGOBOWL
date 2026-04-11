@@ -1,6 +1,7 @@
 from operator import imatmul
 from networkx import *
 from pathlib import Path 
+from collections import deque
 
 HORSE = 'H'
 BEES = 'b'
@@ -33,7 +34,6 @@ tileValues: dict[str, int] = {
 
 
 class verVer:
-
     def __init__(self, inputFile: str , outputFile: str): 
         self._inFile: str = inputFile
         self._outFile: str = outputFile
@@ -162,14 +162,101 @@ class verVer:
         return True
 
     def _verEnclosed(self) -> bool: # out
+        reachables: set = self.reachableTiles()
+        for reach in reachables:
+            if self.tileIsPerimeter(reach):
+                return False 
+        return True 
         
 
     def _verScore(self) -> bool: #out
+        if self.claimedScore != self.getScore():
+            print(f"")
+            return False
+        return True
+        
         
 
-    def _getScore(self) -> int:
-        
+    def _getScore(self) -> bool:
+        reachable: set = self.reachableTiles()
+        total = 0
 
+        for r, c in reachable:
+            tile = self.outGrid[r][c] #char at position (r,c)
+            if tile == WALL:
+                tile = PLAIN 
+            total += tileValues[tile]
+        return total
+
+    def inBounds(self, row, col, rows, cols): # don't let BFS move off the board
+            return (0 <= row < rows) and (0 <= col < cols)
+    
+    def isPerimeter(self, row, col, rows, cols):
+        return row == 0 or col == 0 or row == rows-1 or col == cols-1
+    
+    def tileIsPerimeter(self, tile):
+        return self.isPerimeter(tile[0], tile[1], self._outDims[0], self._outDims[1])
+    
+    def isWalkable(self, tile):
+        tileType = self.outGrid[tile[0]][tile[1]]
+        if tileType == WALL:
+            return False
+        if tileType == WATER:
+            return False
+        return True
+
+def reachableTiles(self):
+    rows = self._outDims[0]
+    cols = self._outDims[1]
+    grid = self._outGrid
+    horsePos = self._horseLoc
+    portalMap = self._portalLocs
+
+    visited = set()
+    queue = deque()
+
+    visited.add(horsePos)
+    queue.append(horsePos)
+
+    while queue:
+        currentRow, currentCol = queue.popleft() 
+        directions = ["up", "down", "left", "right"]
+        newRow: int = 0
+        newCol: int = 0
+        for direction in directions:
+            if direction == "up":
+                newRow = currentRow - 1
+                newCol = currentCol
+            elif direction == "down":
+                newRow = currentRow + 1
+                newCol = currentCol
+            elif direction == "left":
+                newRow = currentRow
+                newCol = currentCol - 1
+            elif direction == "right":
+                newRow = currentRow
+                newCol = currentCol + 1
+           
+            #bound checking
+            if not self.inBounds(newRow, newCol, rows, cols):
+                continue
+            newPos = (newRow, newCol)
+
+            if newPos in visited:
+                continue
+
+            if not self.isWalkable(newPos):
+                continue
+
+            visited.add(newPos)
+            queue.append(newPos)
+
+        #if current tile is portal, visit its pair
+        currentPos = (currentRow, currentCol)
+        if currentPos in portalMap:
+            pairedPortal = portalMap[currentPos]
+
+    return visited
 
     def _verPortals(self) -> bool: #ran on input
         goodPortals: bool = True
