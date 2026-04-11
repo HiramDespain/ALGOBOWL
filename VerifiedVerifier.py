@@ -36,21 +36,19 @@ class verVer:
         self._outFile: str = outputFile
         self._wallCount: int = 0
         self._wallMax: int = 0
-        self._portalLocs: dict[tuple[int, int], tuple[int, int]]
-        self._inGrid: list[list[str]]
-        self._outGrid: list[list[str]]
-        self._claimedScore: int
-        self._trueScore: int
-        self._inDims: tuple
-        self._outDims: tuple
+        self._portalLocs: dict[tuple[int, int], tuple[int, int]] = {}
+        self._inGrid: list[list[str]] = []
+        self._outGrid: list[list[str]] = []
+        self._claimedScore: int = 0
+        self._trueScore: int = 0
+        self._inDims: tuple = (0, 0)
+        self._outDims: tuple = (0, 0)
         self._horseLoc: tuple[int, int]
 
 
     def runVerifier(self) -> bool: # do All
-        if not self._readIn():
-            return False
-        if not self._readOut():
-            return False
+        self._readIn()
+        self._readOut()
 
         invalidSoln = False
         invalidSoln += not self._verDims() 
@@ -75,13 +73,14 @@ class verVer:
 
             try:
                 line = inFile.readline().strip()
-                self._inDims = tuple(line.split())
+                row, col = line.split()
+                self._inDims = (int(row), int(col))
             except:
                 print(f"{line}: cannot be read as a pair of ints")
                 return False
 
             lastLineLoc: int = inFile.tell()
-            lastLineLength: int = 10000000000
+            lastLineLength: int = 0
             rowCount: int = 0
             while line := inFile.readline().strip():
                 self._inGrid.append([])
@@ -90,9 +89,6 @@ class verVer:
                     inFile.seek(lastLineLoc)
                     break
 
-                if len(line) != self._inDims[1]:
-                    print(f"row {rowCount} has an issue, {line} is not of correct length.")
-                    return False
 
                 colCount: int  = 0
                 for c in line:
@@ -104,19 +100,19 @@ class verVer:
                     if c not in tileTypes:
                          print(f"{c} is not a valid tile types, occurred at {rowCount}, {colCount}")
                     colCount += 1
-
+                if rowCount == self._inDims[0] - 1:
+                    break
                 rowCount += 1
                 lastLineLoc = len(line)
                 lastLineLoc = inFile.tell()
 
+            
+            line = inFile.readline()
             while line := inFile.readline().strip():
-                try: 
-                    portalOneRow, portalOneCol, portalTwoRow, portalTwoCol = map(int, line.split())
-                    #add check to see if portal is duped?
-                    self._portalLocs.update({(portalOneRow, portalOneCol): (portalTwoRow, portalTwoCol)})
-                    self._portalLocs.update({(portalTwoRow, portalTwoCol): (portalOneRow, portalOneCol)})
-                except:
-                    print(f"Something is wrong with the portal line {line}")
+                portalOneRow, portalOneCol, portalTwoRow, portalTwoCol = map(int, line.split())
+                #add check to see if portal is duped?
+                self._portalLocs.update({(portalOneRow, portalOneCol): (portalTwoRow, portalTwoCol)})
+                self._portalLocs.update({(portalTwoRow, portalTwoCol): (portalOneRow, portalOneCol)})
         return True
 
         
@@ -131,7 +127,7 @@ class verVer:
                 return False
             
             lastLineLoc: int = outFile.tell()
-            lastLineLength: int = 10000000000
+            lastLineLength: int = 0
             rowCount: int = 0
             while line := outFile.readline().strip():
                 self._outGrid.append([])
@@ -140,9 +136,7 @@ class verVer:
                     outFile.seek(lastLineLoc)
                     break
 
-                if len(line) != self._inDims[1]:
-                    print(f"row {rowCount} has an issue, {line} is not of correct length.")
-                    return False
+   
 
                 colCount: int  = 0
                 for c in line:
@@ -155,9 +149,11 @@ class verVer:
                          print(f"{c} is not a valid tile types, occurred at {rowCount}, {colCount}")
                     colCount += 1
 
+
                 rowCount += 1
-                lastLineLoc = len(line)
+                lastLineLength = len(line)
                 lastLineLoc = outFile.tell()
+            self._outDims = (rowCount, lastLineLength)
 
         return True
 

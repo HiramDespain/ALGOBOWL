@@ -10,4 +10,4 @@ if __name__ == "__main__":
     sub_paths_list.sort()
     for sub_path in sub_paths_list:
         vv = verVer(base, sub_path)
-        vv.runVerifier()
+        print(sub_path, vv.runVerifier())
