@@ -34,7 +34,7 @@ tileValues: dict[str, int] = {
 
 class verVer:
 
-    def __init__(self, inputFile:str , outputFile: str): 
+    def __init__(self, inputFile: str , outputFile: str): 
         self._inFile: str = inputFile
         self._outFile: str = outputFile
         self._wallCount: int = 0
@@ -47,6 +47,7 @@ class verVer:
         self._inDims: tuple
         self._outDims: tuple
         self._horseLoc: tuple[int, int]
+
 
     def runVerifier(self) -> None: # do All
         if not self._readIn():
@@ -101,27 +102,72 @@ class verVer:
                     if c is HORSE:
                         self._horseLoc = (rowCount, colCount)
                     if c not in tileTypes:
-                         print(f"{c} is not a valid tile types, occurred at{} {}")
+                         print(f"{c} is not a valid tile types, occurred at {rowCount}, {colCount}")
                     colCount += 1
-
 
                 rowCount += 1
                 lastLineLoc = len(line)
                 lastLineLoc = inFile.tell()
 
-            
-
-
+            while line := inFile.readline().strip():
+                try: 
+                    portalOneRow, portalOneCol, portalTwoRow, portalTwoCol = map(int, line.split())
+                    #add check to see if portal is duped?
+                    self._portalLocs.update({(portalOneRow, portalOneCol): (portalTwoRow, portalTwoCol)})
+                    self._portalLocs.update({(portalTwoRow, portalTwoCol): (portalOneRow, portalOneCol)})
+                except:
+                    print(f"Something is wrong with the portal line {line}")
         return True
 
         
-    def _readOut(self) -> None: #read in output
+    def _readOut(self) -> bool: #read in output
+        with open(self._outFile, 'r') as outFile:
+            line: str = ''
+            try:
+                line = outFile.readline().strip()
+                self._claimedScore = int(line)
+            except:
+                print(f"this (SCORE) can't be parsed as an int {line}, Stopping parse")
+                return False
+            
+            lastLineLoc: int = outFile.tell()
+            lastLineLength: int = 10000000000
+            rowCount: int = 0
+            while line := outFile.readline().strip():
+                self._outGrid.append([])
 
+                if len(line) < lastLineLength:
+                    outFile.seek(lastLineLoc)
+                    break
 
-    def _verEnclosed(self) -> bool: # out 
+                if len(line) != self._inDims[1]:
+                    print(f"row {rowCount} has an issue, {line} is not of correct length.")
+                    return False
+
+                colCount: int  = 0
+                for c in line:
+                    self._outGrid[rowCount].append(c)
+                    if c is WALL:
+                        self._wallCount += 1
+                    if c is HORSE:
+                        self._horseLoc = (rowCount, colCount)
+                    if c not in tileTypes:
+                         print(f"{c} is not a valid tile types, occurred at {rowCount}, {colCount}")
+                    colCount += 1
+
+                rowCount += 1
+                lastLineLoc = len(line)
+                lastLineLoc = outFile.tell()
+
+        return True
+
+    def _verEnclosed(self) -> bool: # out
         
 
     def _verScore(self) -> bool: #out
+        
+
+    def _getScore(self) -> int:
         
 
 
@@ -148,7 +194,7 @@ class verVer:
                         continue
                     else:
                         print(f"There is a bad tile at loc: ({row}, {col}); Input has {inTile}, Output has {outTile}")
-                        goodPlacements = False2
+                        goodPlacements = False
         return goodPlacements
 
 
@@ -157,8 +203,3 @@ class verVer:
             print(f"Dims don't match {self._inDims}, {self._outDims}")
             return False
         return True
-
-
-
-
-
