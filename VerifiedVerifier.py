@@ -1,0 +1,164 @@
+from operator import imatmul
+from networkx import *
+from pathlib import Path 
+
+HORSE = 'H'
+BEES = 'b'
+APPLE = 'a'
+CHERRY = 'c'
+WATER = '#'
+PLAIN = '.'
+WALL = 'W'
+PORTAL = 'p'
+
+tileTypes: list[str] = [
+    HORSE,
+    BEES,
+    APPLE,
+    CHERRY,
+    WATER,
+    PLAIN,
+    WALL,
+    PORTAL
+]
+
+tileValues: dict[str, int] = {
+    HORSE: 1,
+    BEES: -4,
+    APPLE: 11,
+    CHERRY: 4,
+    PLAIN: 1, 
+    PORTAL: 1
+}
+
+
+class verVer:
+
+    def __init__(self, inputFile:str , outputFile: str): 
+        self._inFile: str = inputFile
+        self._outFile: str = outputFile
+        self._wallCount: int = 0
+        self._wallMax: int = 0
+        self._portalLocs: dict[tuple[int, int], tuple[int, int]]
+        self._inGrid: list[list[str]]
+        self._outGrid: list[list[str]]
+        self._claimedScore: int
+        self._trueScore: int
+        self._inDims: tuple
+        self._outDims: tuple
+        self._horseLoc: tuple[int, int]
+
+    def runVerifier(self) -> None: # do All
+        if not self._readIn():
+            return
+        if not self._readOut():
+            return
+
+        invalidSoln = False
+        invalidSoln += not self._verDims() 
+        invalidSoln += not self._verTilePlace()
+        invalidSoln += not self._verPortals()
+        invalidSoln += not self._verEnclosed()
+        invalidSoln += not self._verScore()
+        
+
+    def _readIn(self) -> bool: # read in input
+        with open(self._inFile, 'r') as inFile:
+            line: str = ''
+            try:
+                line = inFile.readline().strip()
+                self._maxWalls = int(line)
+            except:
+                print(f"this can't be parsed as an int {line}, Stopping parse")
+                return False
+
+            try:
+                line = inFile.readline().strip()
+                self._inDims = tuple(line.split())
+            except:
+                print(f"{line}: cannot be read as a pair of ints")
+                return False
+
+            lastLineLoc: int = inFile.tell()
+            lastLineLength: int = 10000000000
+            rowCount: int = 0
+            while line := inFile.readline().strip():
+                self._inGrid.append([])
+
+                if len(line) < lastLineLength:
+                    inFile.seek(lastLineLoc)
+                    break
+
+                if len(line) != self._inDims[1]:
+                    print(f"row {rowCount} has an issue, {line} is not of correct length.")
+                    return False
+
+                colCount: int  = 0
+                for c in line:
+                    self._inGrid[rowCount].append(c)
+                    if c is WALL:
+                        self._wallCount += 1
+                    if c is HORSE:
+                        self._horseLoc = (rowCount, colCount)
+                    if c not in tileTypes:
+                         print(f"{c} is not a valid tile types, occurred at{} {}")
+                    colCount += 1
+
+
+                rowCount += 1
+                lastLineLoc = len(line)
+                lastLineLoc = inFile.tell()
+
+            
+
+
+        return True
+
+        
+    def _readOut(self) -> None: #read in output
+
+
+    def _verEnclosed(self) -> bool: # out 
+        
+
+    def _verScore(self) -> bool: #out
+        
+
+
+    def _verPortals(self) -> bool: #ran on input
+        goodPortals: bool = True
+        for portalRow, portalCol in self._portalLocs.keys():
+            if self._inGrid[portalRow][portalCol] != PORTAL:
+                print(f"As per the input file, there should be a portal at ({portalRow}, {portalCol}), but there is not.")
+                goodPortals = False
+        return goodPortals
+
+
+    def _verTilePlace(self) -> bool: # input and out
+        if not self._verDims():
+            print("cannot check tile placement, bad dims")
+            return False
+        goodPlacements: bool = True
+        for row in range(self._inDims[0]):
+            for col in range(self._inDims[1]):
+                inTile: str = self._inGrid[row][col]
+                outTile: str = self._outGrid[row][col]
+                if inTile != outTile:
+                    if (inTile == PLAIN and outTile == WALL) or (inTile == WALL and outTile == PLAIN):
+                        continue
+                    else:
+                        print(f"There is a bad tile at loc: ({row}, {col}); Input has {inTile}, Output has {outTile}")
+                        goodPlacements = False2
+        return goodPlacements
+
+
+    def _verDims(self) -> bool: # input and out 
+        if self._inDims != self._outDims:
+            print(f"Dims don't match {self._inDims}, {self._outDims}")
+            return False
+        return True
+
+
+
+
+

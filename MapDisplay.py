@@ -38,5 +38,5 @@ if __name__ == "__main__":
 
     mg = MapGraph("AllInputs/input_group" + sys.argv[1] + ".txt")
     soln = MapGraph("AllOutputs/output_group" + sys.argv[1] + ".txt", mg)
-    soln = MapGraph("VERIFYPLEASE/outputs/output_from_1227_to_1177.txt", mg)
+    #soln = MapGraph("VERIFYPLEASE/outputs/output_from_1227_to_1177.txt", mg)
     displayMap(soln._prepTable, mg._portalPairs)

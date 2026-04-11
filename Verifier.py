@@ -26,10 +26,13 @@ class Verifier:
         badSoln += not Verifier._check_exit(soln)
         badSoln += not Verifier._check_info(base, soln)
         badSoln += not Verifier._check_placements(base, soln)
+        print(
+            f"Score of solution is {Verifier._get_score(soln)}"
+        )
         return not bool(badSoln)
 
     '''
-    @return True if no issues 
+    @return True if no  issues 
     '''
     @staticmethod 
     def _check_count(soln):
