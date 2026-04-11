@@ -3,7 +3,7 @@ from Verifier import Verifier
 from networkx import *
 
 
-base = MapGraph("AllInputs/input_group1185.txt")
+base = MapGraph("AllInputs/input_group1163.txt")
 soln = MapGraph("AllOutputs/output_group1163.txt", base)
 
 print(Verifier.verify_graph(base, soln))
